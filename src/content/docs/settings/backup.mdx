@@ -1,0 +1,87 @@
+---
+title: Back up and move phones
+description: Save your rules and usage history to a file. Restore the file on a new phone, or after you reinstall Curbox.
+sidebar:
+  order: 2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+A backup is a file with your settings, rules and usage history. Use it to move Curbox to a new phone, or to change from one version of Curbox to another.
+
+<Aside type="caution" title="You can restore only during setup">
+Curbox can restore a backup only on the setup screen. This stops you from loading old, looser rules at any time. Thus, to restore, you must install Curbox again or clear its data.
+</Aside>
+
+## Save a backup
+
+<Where path="Info > Back up settings" />
+
+<Steps>
+
+1. Tap **Info**. Scroll down to **YOUR DATA**.
+
+2. Tap **Save backup**.
+
+3. Select what to save: **Settings and rules**, **All usage history**, or both.
+
+4. Select where to save the file. For example, your Downloads folder.
+
+</Steps>
+
+Curbox shows **Backup saved.** Move the file to a safe place, such as your computer or cloud storage.
+
+<Screen
+  name="settings-data"
+  alt="The Back up settings card with the Save backup button."
+  marks={[
+    { x: 4, y: 41, w: 92, h: 22.4, label: 'Back up settings' },
+    { x: 9, y: 57, w: 82, h: 5.6, label: 'Save backup' },
+  ]}
+/>
+
+<Aside type="tip">
+The usage history is saved as tables. You can open them in a spreadsheet app.
+</Aside>
+
+## Restore a backup
+
+<Steps>
+
+1. Install Curbox on the new phone. Or uninstall Curbox and install it again.
+
+2. Open Curbox. Go to the **Give us the keys.** screen.
+
+3. Tap **Have a backup? You can only restore it now.**
+
+4. Select the backup file.
+
+5. Read the message. Then confirm.
+
+6. Finish the setup.
+
+</Steps>
+
+Curbox shows **Backup restored.**
+
+- The settings and rules in the backup replace the settings on the phone.
+- The usage history in the backup is added back.
+- You must turn on uninstall protection again.
+
+## Change to another version of Curbox
+
+For example, change from the GitHub version to the Google Play version.
+
+<Steps>
+
+1. Save a backup.
+
+2. Uninstall Curbox.
+
+3. Install the other version.
+
+4. Restore the backup during setup.
+
+</Steps>

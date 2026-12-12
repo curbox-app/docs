@@ -1,0 +1,20 @@
+---
+/**
+ * Puts small screens side by side, in the order a person sees them.
+ * Use <Screen size="sm" ... /> inside it. On a phone the row scrolls sideways.
+ *
+ *   <Flow>
+ *     <Screen size="sm" name="setup-terms" alt="..." caption="1. Read the terms" />
+ *     <Screen size="sm" name="setup-welcome" alt="..." caption="2. Tap the button" />
+ *   </Flow>
+ */
+interface Props {
+  /** Read out by screen readers, for example "The setup screens, in order". */
+  label?: string;
+}
+const { label = 'Screens in order' } = Astro.props;
+---
+
+<div class="not-content flow" role="group" aria-label={label}>
+  <slot />
+</div>

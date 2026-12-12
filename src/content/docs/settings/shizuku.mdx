@@ -1,0 +1,353 @@
+---
+title: Set up Shizuku
+description: Shizuku is a free app that lets Curbox do more. Install it, start it and allow Curbox to use it. You do not need root. On Android 11 or newer, you do not need a computer.
+sidebar:
+  order: 3
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Flow from '../../../components/Flow.astro';
+
+**Shizuku** is a free app. It lets other apps, such as Curbox, change settings that Android usually keeps locked. Shizuku does not need root.
+
+You set up Shizuku one time. This takes about 10 minutes. After each restart of your phone, you start Shizuku again with 2 taps.
+
+<Aside type="note" title="Shizuku is optional">
+Curbox works without Shizuku. Shizuku only adds the features in the table below.
+</Aside>
+
+## What Curbox can do with Shizuku
+
+| Feature | What Shizuku adds | Read more |
+| --- | --- | --- |
+| **Grant all permissions with Shizuku** | Gives Curbox all its permissions with one tap during setup. It also gets past the **Restricted setting** message. | [Set up Curbox](../../getting-started/setup/#use-shizuku-for-the-permissions) |
+| **Use Shizuku** on the grayscale screen | Makes the screen fully black and white, not only faded. | [Grayscale](../../reducers/grayscale/#with-shizuku) |
+| **Pause blocked apps** | Blocked apps turn gray on your home screen, and your phone does not open them. | [Settings](../../settings/settings/#launcher-suspension-mode) |
+| **Auto repair** | When Android stops Curbox, Curbox starts again by itself. | [Keep Curbox running](../../reducers/keep-curbox-running/) |
+| Close blocked apps | When Curbox blocks an app, it also stops the app fully. This happens by itself. | |
+| **Set up with Shizuku** | Sets up the Commitment Lock app without a computer, and you stay signed in to your accounts. | [Commitment Lock](../../reducers/commitment-lock/) |
+
+The Google Play version of Curbox does not have **Pause blocked apps**, **Auto repair** or the Commitment Lock app.
+
+<Aside type="caution" title="Allow only apps that you trust">
+An app that you allow in Shizuku can change protected settings on your phone. Allow only apps that you trust, such as Curbox.
+</Aside>
+
+## Before you start
+
+- **Android 11 or newer:** use wireless debugging. You do not need a computer. Follow the steps on this page.
+- **Android 10 or older:** you need a computer. Read [Start Shizuku with a computer](#start-shizuku-with-a-computer).
+- **A rooted phone:** read [Start Shizuku with root](#start-shizuku-with-root).
+- Connect your phone to a Wi-Fi network. You need Wi-Fi only when you start Shizuku.
+
+To find your Android version, open **Settings** and tap **About phone**. Look for **Android version**.
+
+## Step 1: Install Shizuku
+
+Get Shizuku from one of these places:
+
+- [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)
+- [GitHub](https://github.com/RikkaApps/Shizuku/releases): download the file that ends with `.apk`. Then open it to install it.
+- [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/moe.shizuku.privileged.api), in an F-Droid app
+
+<Aside type="caution">
+Do not get Shizuku from other websites. A changed copy can harm your phone.
+</Aside>
+
+## Step 2: Turn on Developer options
+
+**Developer options** is a hidden menu in the Android settings. Shizuku needs 2 settings from it.
+
+<Steps>
+
+1. Open the **Settings** app of your phone.
+
+2. Tap **About phone**.
+
+3. Find **Build number**. Tap it 7 times quickly.
+
+4. If your phone asks, type your PIN, pattern or password.
+
+5. Your phone shows a message such as **You are now a developer!**
+
+</Steps>
+
+The names are different on some phones:
+
+| Phone | Tap this 7 times |
+| --- | --- |
+| Google Pixel and most phones | **Settings** > **About phone** > **Build number** |
+| Samsung | **Settings** > **About phone** > **Software information** > **Build number** |
+| Xiaomi, Redmi and POCO | **Settings** > **About phone** > **MIUI version** or **OS version** |
+
+If you cannot find it, search the web for the name of your phone and "turn on developer options".
+
+## Step 3: Pair Shizuku
+
+You pair Shizuku one time only. Do all these steps on your phone.
+
+<Steps>
+
+1. Open Shizuku. Under **Start via Wireless debugging**, tap **Pairing**.
+
+   <Screen
+     name="shizuku-home"
+     alt="The Shizuku home screen. It says Shizuku is not running. The Pairing and Start buttons are under Start via Wireless debugging."
+     marks={[
+       { x: 3, y: 10.4, w: 94, h: 7.4, label: 'Shizuku is not running', note: 'This is normal before the first start.' },
+       { x: 7, y: 48.4, w: 31, h: 5, label: 'Pairing', note: 'Tap this first. You do it one time.' },
+       { x: 7, y: 53.8, w: 28, h: 5, label: 'Start', note: 'Tap this after you pair, and after each restart.' },
+     ]}
+   />
+
+2. If Shizuku asks for notifications, tap **Notification options**. Turn on **All Shizuku notifications**. Then go back.
+
+   Shizuku shows the box for the pairing code in a notification. Without notifications, you cannot pair.
+
+   <Screen
+     frame="card"
+     name="shizuku-pairing-notifications"
+     alt="The Shizuku Pairing screen. A red box says that the pairing needs a notification from Shizuku. It has a Notification options button."
+     marks={[{ x: 17, y: 66, w: 51, h: 19, label: 'Notification options' }]}
+   />
+
+3. Read the steps on the **Pairing** screen. Then tap **Developer options**.
+
+   <Screen
+     size="sm"
+     name="shizuku-pairing"
+     alt="The Shizuku Pairing screen with 3 steps and a Developer options button."
+     marks={[{ x: 17, y: 60.6, w: 49, h: 4.8, label: 'Developer options' }]}
+   />
+
+4. Your phone opens **Developer options**. Find **Wireless debugging**.
+
+   Do not tap the switch on the right. If you tap the switch, the next page does not open.
+
+   Tap the words **Wireless debugging**.
+
+   <Screen
+     name="android-developer-options"
+     alt="The Android Developer options screen. USB debugging is on. Wireless debugging is at the bottom."
+     marks={[
+       { x: 3, y: 75.2, w: 94, h: 6, label: 'USB debugging', note: 'Keep this on. If you turn it off, Shizuku stops.' },
+       { x: 3, y: 89.6, w: 70, h: 6.8, label: 'Wireless debugging', note: 'Tap the words, not the switch.' },
+     ]}
+   />
+
+5. Turn on **Use wireless debugging**. Your phone asks about your Wi-Fi network. Select **Always allow on this network**. Then tap **Allow**.
+
+   <Screen
+     frame="card"
+     name="android-wireless-debugging-allow"
+     alt="Android asks: Allow wireless debugging on this network? Always allow on this network is selected."
+     marks={[
+       { x: 10, y: 57.5, w: 55, h: 11, label: 'Always allow on this network' },
+       { x: 75, y: 79.5, w: 15, h: 11, label: 'Allow' },
+     ]}
+   />
+
+6. Tap **Pair device with pairing code**. Your phone shows a 6-digit **Wi-Fi pairing code**. Keep this window open.
+
+   <Flow label="Get the pairing code">
+     <Screen
+       size="sm"
+       name="android-wireless-debugging"
+       alt="The Wireless debugging page. Use wireless debugging is on. Pair device with pairing code is below."
+       caption="Tap Pair device with pairing code."
+       marks={[{ x: 3, y: 60.6, w: 92, h: 6.8, label: 'Pair device with pairing code' }]}
+     />
+     <Screen
+       size="sm"
+       name="android-pairing-code"
+       alt="The Pair with device window. The Wi-Fi pairing code is 129948."
+       caption="Remember the 6-digit code."
+       marks={[{ x: 10, y: 43.2, w: 40, h: 7, label: 'Wi-Fi pairing code' }]}
+     />
+   </Flow>
+
+7. Swipe down from the top of the screen. Shizuku shows **Pairing service found**. Tap **Enter pairing code**.
+
+   <Screen
+     frame="card"
+     name="shizuku-notification"
+     alt="The Shizuku notification says Pairing service found. It has an Enter pairing code button."
+     marks={[{ x: 14.5, y: 40.5, w: 32, h: 17, label: 'Enter pairing code' }]}
+   />
+
+8. Type the 6-digit code. Then tap the arrow to send it.
+
+   <Screen
+     frame="card"
+     name="shizuku-notification-code"
+     alt="The code 129948 is typed in the Shizuku notification. The send arrow is on the right."
+     marks={[{ x: 84, y: 46, w: 10, h: 20, label: 'Send' }]}
+   />
+
+9. Shizuku shows **Pairing successful**.
+
+   <Screen
+     frame="card"
+     name="shizuku-notification-done"
+     alt="The Shizuku notification says Pairing successful. You can start Shizuku service now."
+     marks={[{ x: 4, y: 20, w: 92, h: 32, label: 'Pairing successful', note: 'The pairing is done.' }]}
+   />
+
+</Steps>
+
+<Aside type="tip">
+If the code window closes before you type the code, tap **Pair device with pairing code** again. You get a new code.
+</Aside>
+
+## Step 4: Start Shizuku
+
+<Steps>
+
+1. Open Shizuku. Tap **Start**.
+
+2. Shizuku can show a screen with a lot of text. This is normal. Wait. Shizuku closes the screen by itself.
+
+3. Shizuku shows **Shizuku is running**.
+
+</Steps>
+
+<Screen
+  name="shizuku-running"
+  alt="The Shizuku home screen. It says Shizuku is running and Authorized 1 application."
+  marks={[
+    { x: 3, y: 10.8, w: 94, h: 8.4, label: 'Shizuku is running', note: 'Shizuku is ready.' },
+    { x: 3, y: 21.6, w: 94, h: 8, label: 'Authorized 1 application', note: 'The apps that you allowed. Tap to change them.' },
+  ]}
+/>
+
+After Shizuku starts, you can turn off **Wireless debugging**. Shizuku continues to run. If your Wi-Fi changes, Android turns off **Wireless debugging** by itself. This also does not stop Shizuku.
+
+## Step 5: Allow Curbox
+
+Curbox asks for Shizuku when you use a feature that needs it. For example, tap **Use Shizuku** on the grayscale screen.
+
+<Steps>
+
+1. Shizuku asks **Allow Curbox to access Shizuku?** Tap **Allow all the time**.
+
+   <Screen
+     size="sm"
+     name="shizuku-allow-curbox"
+     alt="Shizuku asks: Allow Curbox to access Shizuku? The buttons are Allow all the time and Deny."
+     marks={[{ x: 14, y: 50, w: 72, h: 6, label: 'Allow all the time' }]}
+   />
+
+2. Curbox continues the feature. For example, the grayscale screen no longer asks for setup.
+
+</Steps>
+
+You do this one time. Curbox keeps the permission after a restart. Curbox can use it each time that Shizuku runs.
+
+### You tapped Deny
+
+<Steps>
+
+1. Open Shizuku.
+
+2. Tap **Authorized 1 application**. The number on your phone can be different.
+
+3. Turn on the switch next to **Curbox**.
+
+</Steps>
+
+<Screen
+  size="sm"
+  name="shizuku-apps"
+  alt="The Shizuku Application management screen. Curbox is in the list and its switch is on."
+  marks={[{ x: 3, y: 11.4, w: 94, h: 6.4, label: 'Curbox', note: 'Turn this switch on or off.' }]}
+/>
+
+To stop Curbox from using Shizuku, turn off this switch.
+
+## After you restart your phone
+
+Shizuku stops when your phone restarts or turns off. Android does not let Shizuku start by itself, except on a rooted phone. Until you start Shizuku again, the features in the table at the top of this page do not work.
+
+<Steps>
+
+1. Connect your phone to Wi-Fi.
+
+2. Open Shizuku. Tap **Start**.
+
+3. If Shizuku shows **Searching for wireless debugging service**, tap **Developer options**. Turn on **Wireless debugging**. Then go back to Shizuku.
+
+</Steps>
+
+You do not have to pair again.
+
+## Start Shizuku with a computer
+
+Use this method on Android 10 or older. You can also use it if wireless debugging does not work on your phone. You must do these steps again after each restart.
+
+<Steps>
+
+1. On the computer, download [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) from Google. Unzip the file.
+
+2. On your phone, turn on Developer options. Read [Step 2](#step-2-turn-on-developer-options).
+
+3. Open **Developer options**. Turn on **USB debugging**.
+
+4. Connect your phone to the computer with a USB cable.
+
+5. On the computer, open a terminal in the `platform-tools` folder:
+
+   - **Windows:** open the folder. Hold **Shift** and right-click in the folder. Select **Open PowerShell window here** or **Open in Terminal**.
+   - **Mac:** open the **Terminal** app. Type `cd ` with a space. Drag the folder into the window. Then press **Return**.
+   - **Linux:** right-click in the folder and select **Open in Terminal**.
+
+6. Type `./adb devices` and press **Enter**.
+
+7. Your phone asks **Allow USB debugging?** Select **Always allow from this computer**. Then tap **Allow**.
+
+8. On your phone, open Shizuku. Under **Start by connecting to a computer**, tap **View command**.
+
+9. Tap **Send**. Send the command to yourself, for example by email. Then open the message on the computer.
+
+10. Copy the command into the terminal. Put `./` before `adb`. Then press **Enter**.
+
+11. Shizuku shows **Shizuku is running**.
+
+</Steps>
+
+<Screen
+  size="sm"
+  name="shizuku-view-command"
+  alt="The Shizuku View command window. It shows a long adb shell command with Send, Cancel and Copy buttons."
+  marks={[
+    { x: 13, y: 38.6, w: 73, h: 12.4, label: 'The command', note: 'It is different on each phone.' },
+    { x: 15.5, y: 61.4, w: 13, h: 4, label: 'Send' },
+    { x: 71, y: 61.4, w: 13, h: 4, label: 'Copy' },
+  ]}
+/>
+
+<Aside type="caution" title="Copy the command from your phone">
+The command is different on each phone. It also changes when you update Shizuku. Do not copy a command from a website. Always get it from **View command**.
+</Aside>
+
+## Start Shizuku with root
+
+If your phone has root, open Shizuku. Under **Start (for rooted devices)**, tap **Start**. Then allow Shizuku in your root app.
+
+To start Shizuku by itself after each restart, tap the settings icon in Shizuku. Turn on **Start on boot (root)**.
+
+## Problems and fixes
+
+| Problem | What to do |
+| --- | --- |
+| Shizuku shows **Searching for wireless debugging service** for a long time. | Check that your phone is on Wi-Fi. Turn off **Wireless debugging**, then turn it on again. |
+| Shizuku shows **Waiting for service...** for a long time. | Tap **X** to close the screen. Then tap **Start** again. |
+| The **Pairing service found** notification does not come. | Turn on notifications for Shizuku. Let Shizuku run in the background: open the Android settings for Shizuku and turn off battery limits. |
+| Xiaomi, Redmi or POCO: the pairing fails right after you type the code. | Change the notification style to Android. In **Settings**, open **Notifications** > **Notification shade**. Select **Android**. |
+| Xiaomi, Redmi or POCO: Curbox cannot use Shizuku. | In **Developer options**, turn on **USB debugging (Security settings)**. This is a different option from **USB debugging**. |
+| OPPO, OnePlus or realme: Curbox cannot use Shizuku. | In **Developer options**, find **Permission monitoring** and turn it off. On some phones, the option is **Disable permission monitoring**. Turn that on. |
+| Shizuku stops by itself. | Do not turn off **Developer options** or **USB debugging**. Let Shizuku run in the background. In **Developer options**, turn on **Disable adb authorization timeout**. |
+| Shizuku stopped after you set up Commitment Lock. | You turned on **Also turn off USB debugging** in Commitment Lock. Shizuku cannot run while USB debugging is off. |
+| Curbox says **Start Shizuku or set up the Commitment Lock app first, then try again.** | Shizuku is not running. Start it. Read [Step 4](#step-4-start-shizuku). |
+
+For more help, read the [Shizuku user manual](https://shizuku.rikka.app/guide/setup/).

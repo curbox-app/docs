@@ -1,0 +1,34 @@
+---
+/**
+ * Shows where a feature is in the app, as the taps to get there.
+ *
+ *   <Where path="Reducers > Apps and Websites" />
+ *
+ * Write each tap exactly as the app shows it. Put " > " between the taps.
+ */
+interface Props {
+  path: string;
+  /** The words before the taps. */
+  label?: string;
+}
+const { path, label = 'Where to find it' } = Astro.props;
+const taps = path
+  .split('>')
+  .map((tap) => tap.trim())
+  .filter(Boolean);
+const tabs = ['Usage', 'Focus', 'Reducers', 'Info'];
+---
+
+<div class="not-content where">
+  <span class="where__label">{label}</span>
+  <ol class="where__path">
+    {
+      taps.map((tap, i) => (
+        <li class:list={['where__tap', { 'where__tap--tab': i === 0 && tabs.includes(tap) }]}>
+          {i === 0 && tabs.includes(tap) && <span class="where__dot" aria-hidden="true" />}
+          {tap}
+        </li>
+      ))
+    }
+  </ol>
+</div>

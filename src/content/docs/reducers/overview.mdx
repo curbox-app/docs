@@ -1,43 +1,82 @@
 ---
-title: Reducers Overview
-description: Compare the Curbox reducers and select a feature for your goal
+title: All blocking tools
+description: Every tool on the Reducers tab, what it does, and when to use it.
 sidebar:
   order: 1
 ---
 
-Reducers block distracting content or reduce its effect. Open **Reducers** from the bottom navigation bar.
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-You can use multiple reducers at the same time.
+The **Reducers** tab has all the tools that make your phone less distracting. Some tools block. Other tools only remind you.
 
-![The Reducers screen with Apps, Short-Form Video Content, and Keywords And Websites](../assets/reducers-focus-boundaries.png)
-*The Focus Boundaries section contains blocking and limit features.*
+<Where path="Reducers" />
+
+## Which tool do I need?
+
+| I want to | Use |
+| --- | --- |
+| Block an app after a time limit, or at set times | [Block apps](../app-pause/) |
+| Block a website, or a part of a website | [Block websites](../keyword-blocker/) |
+| Block reels and shorts, but keep the app | [Block reels and shorts](../short-form-video/) |
+| Hide a feed or a tab in an app | [Hide parts of apps](../hide-ui-elements/) |
+| Block distractions only while I work | [Focus mode](../../focus/focus-mode/) |
+| Get a reminder, but no block | [Nudges](../nudges/) or [Mindful messages](../mindful-messages/) |
+| Make apps less fun to look at | [Grayscale](../grayscale/) |
+| Stop myself from undoing my rules | [Tamper protection](../tamper-protection/) |
 
 ## Focus Boundaries
 
-Focus Boundaries block an app or content when configured conditions are true.
+These tools block.
 
-| Reducer | Function |
-|---|---|
-| **Apps** | Blocks selected apps on a schedule or after a usage limit |
-| **Short-Form Video Content** | Blocks short-form videos on a schedule, after a time limit, or after a video limit |
-| **Keywords And Websites** | Blocks matching website addresses in supported browsers |
+| Tool | What it does |
+| --- | --- |
+| [Apps and Websites](../app-pause/) | Blocks apps and websites at set times or after a time limit. |
+| [Short-Form Video](../short-form-video/) | Blocks reels and shorts in Instagram, YouTube, Facebook, Snapchat and TikTok. |
 
 ## Mindful Nudges
 
-Mindful Nudges change the device interface without a complete block.
+These tools make apps less distracting, or remind you of the time.
 
-![The Mindful Nudges section with Auto DND, UI Hider, Gentle Prompts, Short-Form Video Counter, and Grayscale Filter](../assets/reducers-mindful-nudges.png)
+| Tool | What it does |
+| --- | --- |
+| [Short-Form Video Counter](../video-counter/) | Shows the number of short videos that you watch. |
+| [Mindful Messages](../mindful-messages/) | Shows a small note on top of apps, with your time in the app. |
+| [Scheduled Notifications](../scheduled-notifications/) | Gives you your notifications together at set times. |
+| [Auto DND](../auto-dnd/) | Turns on Do Not Disturb at set times. |
+| [Grayscale Filter](../grayscale/) | Makes apps gray. |
+| [UI Hider (scripts)](../hide-ui-elements/) | Hides parts of apps, such as a feed. |
 
-| Reducer | Function |
-|---|---|
-| **Auto DND** | Turns on Do Not Disturb during configured schedules |
-| **UI Hider** | Covers selected interface elements in supported apps |
-| **Gentle Prompts** | Shows a configured message over selected apps |
-| **Short-Form Video Counter** | Shows the number of short-form videos for the current day |
-| **Grayscale Filter** | Removes color while a selected app is open |
+## Self awareness
 
-## Select a first reducer
+| Tool | What it does |
+| --- | --- |
+| [Nudges](../nudges/) | Sends a short reminder when you scroll for too long. |
+| [Sip & Stretch](../sip-and-stretch/) | Blocks your apps for a short break, so you can drink water and stretch. |
+| [Urge Surfing](../urge-surfing/) | Helps you ride out a strong urge to open an app. |
 
-Use **Apps** if you need a time limit or a scheduled block. Use a Mindful Nudge if you want information without a complete block.
+## Reducer logs
 
-Configure one reducer first. Check its effect before you configure another reducer.
+| Tool | What it does |
+| --- | --- |
+| Intent log | Shows the reasons that you wrote on the warning screen. |
+| [Advanced analytics](../../usage/advanced-analytics/) | Shows where your time goes, hour by hour. |
+
+## Advanced
+
+| Tool | What it does |
+| --- | --- |
+| [Curbox API](../curbox-api/) | Lets other apps control Curbox, if you approve them. |
+| [Tamper protection](../tamper-protection/) | Makes it harder to undo your rules. |
+| [Keep Curbox running](../keep-curbox-running/) | Helps Curbox stay on in the background. |
+
+Some sections are closed when you open the tab. Tap the name of a section to open it.
+
+<Screen
+  name="reducers-advanced"
+  alt="The Reducer logs and Advanced sections of the Reducers tab."
+  marks={[
+    { x: 4, y: 9.8, w: 92, h: 29, label: 'Reducer logs' },
+    { x: 4, y: 41.6, w: 92, h: 40, label: 'Advanced' },
+  ]}
+/>

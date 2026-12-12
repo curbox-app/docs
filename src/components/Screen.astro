@@ -1,0 +1,105 @@
+---
+/**
+ * A screenshot from the Curbox app in a phone frame.
+ *
+ * Put the image in src/assets/screens/ and pass its file name without ".png".
+ * Add `marks` to put numbered labels on the picture. Each label also shows in
+ * a list next to the picture, so the numbers and the words always match.
+ *
+ *   <Screen
+ *     name="apps-websites-create"
+ *     alt="The Create App Group screen"
+ *     marks={[
+ *       { x: 50, y: 30, label: 'Select Apps', note: 'Pick the apps to block.' },
+ *       { x: 4, y: 47, w: 92, h: 6, label: 'Active Hours' },
+ *     ]}
+ *   />
+ *
+ * x, y, w and h are percent of the picture width and height.
+ * A mark with w and h draws a box. A mark without them draws a dot.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Mark {
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  label: string;
+  note?: string;
+}
+
+interface Props {
+  name: string;
+  alt: string;
+  caption?: string;
+  marks?: Mark[];
+  /** "card" shows a cropped picture with no phone frame. */
+  frame?: 'phone' | 'card';
+  /** "sm" is for screens in a <Flow> row. */
+  size?: 'sm' | 'md';
+  /** Number for the first mark. Use it when two pictures continue one list. */
+  start?: number;
+}
+
+const { name, alt, caption, marks = [], frame = 'phone', size = 'md', start = 1 } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/screens/*.png', {
+  eager: true,
+});
+const image = images[`/src/assets/screens/${name}.png`]?.default;
+if (!image) {
+  throw new Error(`<Screen>: there is no picture called "${name}" in src/assets/screens/`);
+}
+
+const hasLegend = marks.length > 0;
+const pct = (n: number) => `${n}%`;
+---
+
+<figure
+  class:list={['not-content', 'screen', `screen--${size}`, `screen--${frame}`, { 'screen--legend': hasLegend }]}
+>
+  <div class="screen__device">
+    <div class="screen__glass">
+      <div class="screen__shot">
+      <Image src={image} alt={alt} width={size === 'sm' ? 420 : 560} quality={82} format="webp" />
+      {
+        marks.map((mark, i) =>
+          mark.w !== undefined && mark.h !== undefined ? (
+            <span
+              class="screen__box"
+              style={`left:${pct(mark.x)};top:${pct(mark.y)};width:${pct(mark.w)};height:${pct(mark.h)}`}
+              aria-hidden="true"
+            >
+              <span class="screen__num">{start + i}</span>
+            </span>
+          ) : (
+            <span class="screen__pin" style={`left:${pct(mark.x)};top:${pct(mark.y)}`} aria-hidden="true">
+              <span class="screen__num">{start + i}</span>
+            </span>
+          ),
+        )
+      }
+      </div>
+    </div>
+    {caption && <figcaption class="screen__caption">{caption}</figcaption>}
+  </div>
+  {
+    hasLegend && (
+      <ol class="screen__legend" start={start}>
+        {marks.map((mark, i) => (
+          <li>
+            <span class="screen__num" aria-hidden="true">
+              {start + i}
+            </span>
+            <span class="screen__text">
+              <strong>{mark.label}</strong>
+              {mark.note && <span class="screen__note">{mark.note}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</figure>

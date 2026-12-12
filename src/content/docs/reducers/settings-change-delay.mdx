@@ -1,42 +1,87 @@
 ---
-title: Settings Change Delay
-description: Delay changes that make a Curbox restriction weaker
+title: Wait before looser rules
+description: Make each change that weakens a rule wait before it starts. You get time to think, and the urge goes away.
 sidebar:
-  order: 10
+  order: 21
 ---
 
-import { Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-**Settings Change Delay** delays a settings change that makes a restriction weaker. The current restriction stays active during the delay.
+With a wait, a change that makes a rule weaker does not start at once. For example, you turn off your Instagram block. With a wait of 1 day, the block stays on for 1 more day.
 
-## How the delay works
+A change that makes a rule stronger starts at once. For example, you add an app to a group, or you lower a time limit.
 
-- Curbox saves a weaker change as a pending change.
-- The current settings stay active during the delay.
-- Curbox applies the pending change when the delay ends.
-- You can cancel a pending change before Curbox applies it.
-- A stricter change applies immediately and removes a weaker pending change for the same feature.
-- A shorter delay is a weaker change. The current delay applies before Curbox changes it.
-- Turning off the delay is a weaker change. The current delay applies before Curbox turns it off.
+<Where path="Reducers > Advanced > Tamper protection" />
 
-You can select a delay from 10 minutes through 2 days.
+## Set the wait
 
-## Examples
+<Steps>
 
-| Change | Application time |
-|---|---|
-| Increase an app limit from 30 minutes to 2 hours | After the delay |
-| Remove an app from a blocked group | After the delay |
-| Turn off Keywords And Websites | After the delay |
-| Add an app to a blocked group | Immediately |
-| Change the delay from 2 days to none | After the current 2-day delay |
+1. Tap **Reducers**. Scroll down and tap **Advanced** to open the section.
 
-## Require Tamper Protection to be off
+2. Tap **Tamper protection**.
 
-Turn on **Require tamper protection off** to add a second condition. A weaker change stays pending after its delay ends while Tamper Protection is active.
+3. Under **When should a looser rule start?**, select a wait.
 
-Turn off [Tamper Protection](../tamper-protection/) to let Curbox apply the pending change.
+4. Save your choice. Curbox shows **Not saved yet** until you save.
 
-<Aside type="note">
-This option requires both conditions. The delay must end, and Tamper Protection must be off.
+</Steps>
+
+<Screen
+  name="tamper-protection"
+  alt="The When should a looser rule start options. 1 day is selected."
+  marks={[
+    { x: 4, y: 34.6, w: 92, h: 16.4, label: 'The wait', note: 'Right away, 10 minutes, 1 hour, 4 hours, 12 hours, 1 day, 2 days, or After I unlock.' },
+    { x: 4, y: 51.8, w: 92, h: 5, label: 'What it means', note: 'Curbox tells you what your choice does.' },
+  ]}
+/>
+
+| Wait | What it means |
+| --- | --- |
+| **Right away** | There is no wait. |
+| **10 minutes** to **2 days** | Looser rules start after this time. |
+| **After I unlock** | Looser rules start only after you unlock the [Commitment Lock](../commitment-lock/). |
+
+<Aside type="caution">
+A shorter wait is also a looser rule. If you change the wait from 1 day to 10 minutes, this change also waits 1 day.
 </Aside>
+
+## Which settings wait
+
+The wait applies to these settings:
+
+- Apps and websites
+- Short-Form Video (reel blocker) and the Short-Form Video Counter
+- Unsupported browsers
+- Grayscale
+- Auto DND
+- Mindful messages
+- UI Hider
+- Sip & Stretch
+- Tamper protection itself
+
+## Waiting changes
+
+A waiting change shows on its group. For example:
+
+- **Still on. Turns off in 23h 56m.**
+- **Still on. Gets deleted in 23h 56m.**
+- **Your edits start in 23h 56m.**
+
+The Tamper protection screen lists all waiting changes under **Changes waiting to apply**.
+
+<Screen
+  name="apps-websites-groups"
+  alt="The Videos group shows: Still on. Turns off in 23h 56m. Keep on."
+  marks={[{ x: 2.5, y: 39.8, w: 95, h: 4.8, label: 'A waiting change', note: 'Tap Keep on to cancel it.' }]}
+/>
+
+### Cancel a waiting change
+
+Tap **Keep on** on the group, or tap **Cancel** on the Tamper protection screen. The change is removed. Nothing changes.
+
+### Make another change
+
+If you make another looser change to the same setting, the wait starts again for all its waiting changes.

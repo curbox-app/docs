@@ -1,89 +1,121 @@
 ---
-title: Focus Mode
-description: Create a Focus Group and start a timed blocking session
+title: Focus mode
+description: Block distractions for a set time, so that you can work or study. Start a session with one tap.
 sidebar:
   order: 1
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-Focus Mode blocks selected apps and websites during a timed session. When the session ends, Curbox removes the Focus Mode blocks.
+**Focus mode** blocks apps and websites for a set time. Use it when you want to work, study or read without distractions. When the time ends, the apps open again.
 
-## Focus Groups
+Focus mode is different from [Apps and Websites](../../reducers/app-pause/). Apps and Websites blocks apps on a schedule. Focus mode blocks apps only when you start a session.
 
-A **Focus Group** is a saved set of apps, websites, and session options. You can use the same group for multiple sessions.
-
-![The Focus screen with a 25-minute timer and a Create Focus Group button](../assets/focus-main-timer.png)
-*Drag the slider to set the session duration.*
-
-## Create a Focus Group
-
-![The Focus Group screen with fields for the group name, apps, websites, blocking mode, and session options](../assets/focus-group-create-sheet.png)
-*Configure the group, and then tap Save Group.*
-
-<Steps>
-1. **Open Focus**
-   Tap **Focus** in the bottom navigation bar.
-
-2. **Create a group**
-   Tap **Create Focus Group**.
-
-3. **Enter a group name**
-   Enter a short name in **Enter Group Name**.
-
-4. **Select apps**
-   Tap **Select Apps**. Select the apps that the group controls.
-
-5. **Add websites (optional)**
-   Tap **Add Websites**. Enter the websites or keywords that the group controls.
-
-6. **Select a blocking mode**
-   Select **Block Selected** to block only the selected items. Select **Block All Except Selected** to allow only the selected items.
-
-7. **Permit an early stop (optional)**
-   Turn on **Let me quit mid-sessions** to permit an early stop.
-
-8. **Use Do Not Disturb (optional)**
-   Turn on **Turn on do not disturb** to silence notifications during the session.
-
-9. **Save the group**
-   Tap **Save Group**. Curbox adds the group to the Focus screen.
-</Steps>
+<Where path="Focus" />
 
 ## Start a session
 
 <Steps>
-1. **Set the session duration**
-   Drag the slider on the **Focus** screen.
 
-2. **Select a Focus Group**
-   Select a saved group from the list.
+1. Tap **Focus**.
 
-3. **Start the session**
-   Tap the confirmation button. Curbox applies the group until the timer ends.
+2. Slide the ruler to set the time. The large number shows the minutes.
+
+3. Tap **Curb Me**. The **Ready to focus?** panel opens.
+
+4. Select a focus group. If you have no group, tap **+ New group**. Read [Make a focus group](#make-a-focus-group).
+
+5. Optional: turn on **Pomodoro timer**, **Record timelapse** or **Focus beats**.
+
+6. Tap **Curb Me**.
+
 </Steps>
 
-<Aside type="tip">
-If you are new to Focus Mode, start with a 25-minute session. Increase the duration after you complete several sessions.
+<Screen
+  name="focus-setup"
+  alt="The Ready to focus panel. The Deep work group is selected. It blocks 8 apps."
+  marks={[
+    { x: 4, y: 38, w: 30, h: 4.6, label: 'Focus Group', note: 'Tap a group to select it.' },
+    { x: 65, y: 33.6, w: 31, h: 4.6, label: '+ New group' },
+    { x: 4, y: 44.6, w: 92, h: 9, label: 'What the group blocks', note: 'Tap the pencil to change the group.' },
+    { x: 4, y: 55.5, w: 92, h: 32, label: 'Session options', note: 'Pomodoro timer, Record timelapse, Focus beats.' },
+    { x: 4, y: 88.8, w: 92, h: 5.8, label: 'Curb Me', note: 'Start the session.' },
+  ]}
+/>
+
+During the session, Curbox blocks the apps in the group. If you open one, Curbox shows the warning screen.
+
+## Make a focus group
+
+A focus group is a list of apps and websites to block during a session. You can have many groups. For example, one group for study and one for reading.
+
+<Steps>
+
+1. On the **Ready to focus?** panel, tap **+ New group**.
+
+2. Tap **Group name** and type a name.
+
+3. Under **What should be blocked?**, select one option:
+
+   - **Only my picks**: Curbox blocks only the apps and websites that you pick.
+   - **All but my picks**: Curbox blocks all apps except the apps that you pick. Use this to keep only your work apps.
+
+4. Tap **Apps** and select the apps. Tap **Websites** and add websites.
+
+5. Turn on or turn off the options. Read the table below.
+
+6. Tap **Save Group**.
+
+</Steps>
+
+<Screen
+  name="focus-new-group"
+  alt="The New focus group screen."
+  marks={[
+    { x: 4, y: 15.5, w: 92, h: 5.8, label: 'Group name' },
+    { x: 4, y: 26.8, w: 92, h: 5, label: 'What should be blocked?' },
+    { x: 4, y: 37.8, w: 92, h: 12.6, label: 'Apps and Websites' },
+    { x: 4, y: 53, w: 92, h: 6.6, label: 'Let me quit early' },
+    { x: 4, y: 61.6, w: 92, h: 6.2, label: 'Turn on do not disturb' },
+    { x: 4, y: 73.6, w: 92, h: 12.6, label: 'Advanced', note: 'Gray screen and Hide parts of apps.' },
+    { x: 4, y: 88.8, w: 92, h: 5.8, label: 'Save Group' },
+  ]}
+/>
+
+| Option | What it does |
+| --- | --- |
+| **Let me quit early** | Lets you end the session before the time is up. Turn it off to make the session strict. |
+| **Turn on do not disturb** | Stops calls and alerts during the session. |
+| **Gray screen** | Turns on the grayscale groups that you pick, during the session. Make a group in [Grayscale](../../reducers/grayscale/) first. |
+| **Hide parts of apps** | Turns on the UI Hider scripts that you pick, during the session. Read [Hide parts of apps](../../reducers/hide-ui-elements/). |
+
+## Use the Pomodoro timer
+
+The Pomodoro timer repeats your focus time with a short break between each round. For example, 4 rounds of 25 minutes, with a 5 minute break after each round.
+
+<Steps>
+
+1. Set the focus time for one round with the ruler.
+
+2. Tap **Curb Me**. Then turn on **Pomodoro timer**.
+
+3. Set **Focus rounds** and **Break minutes**.
+
+4. Tap **Curb Me**.
+
+</Steps>
+
+## End a session early
+
+You can end a session early only if **Let me quit early** is on for the group. Tap **End Session**, or **End Pomodoro** for a Pomodoro session. Curbox shows the warning screen first.
+
+<Aside type="caution" title="A strict session cannot stop">
+If **Let me quit early** is off, you cannot end the session. Do not start a long strict session until you are sure.
 </Aside>
 
-## View Focus Stats
+## More
 
-Tap the bar-chart icon next to the session slider. The **Focus Stats** screen shows these values:
-
-- Number of sessions
-- Total focus time
-- Average session duration
-- Completion rate
-- Current daily streak
-
-Use the group selector to show the statistics for one Focus Group.
-
-![The Focus Stats screen with session, total time, streak, average session, and completion values](../assets/focus-stats-screen.png)
-*Use the group selector to filter the Focus Stats values.*
-
-## Use an NFC tag
-
-Tap the NFC icon in the upper-right corner of the **Focus** screen. Follow the on-screen instructions to connect a Focus Group to an NFC tag.
-
-After the setup, scan the tag to start the connected session.
+- [Beats, timelapse and cards](../focus-extras/): music, video and shareable cards for your sessions.
+- [Focus stats and NFC tags](../focus-stats/): see your focus history, and start focus with a tap.

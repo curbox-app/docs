@@ -1,57 +1,56 @@
 ---
-title: Short-Form Video Counter
-description: Show and review the number of short-form videos that you watch
+title: Short video counter
+description: Show a number on the screen for each short video that you watch. It does not block anything.
 sidebar:
-  order: 8
+  order: 12
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-**Short-Form Video Counter** shows the current video count over a supported app. It also records a daily and weekly count.
+The **Short-Form Video Counter** counts the reels and shorts that you watch. It shows the number on top of the video. When you see a large number, it is easier to stop.
 
-## Supported apps
+It counts in the same apps that [Block reels and shorts](../short-form-video/) works in.
 
-Curbox includes support for these official apps:
-
-- Instagram for Reels
-- YouTube for Shorts
-- Facebook for Reels
-- TikTok
-
-Community-maintained rules also support these modified apps:
-
-- MyInsta
-- YouTube ReVanced
-- Morphe
+<Where path="Reducers > Short-Form Video Counter" />
 
 ## Turn on the counter
 
 <Steps>
-1. **Open Short-Form Video Counter**
-   Tap **Reducers**. Then, tap **Short-Form Video Counter**.
 
-2. **Turn on the counter**
-   Turn on the switch at the top of the screen.
+1. Tap **Reducers**. Then tap **Short-Form Video Counter**.
+
+2. Turn on the switch at the top right.
+
 </Steps>
 
-The counter appears when you view short-form videos in a supported app.
+<Screen
+  name="video-counter"
+  alt="The Short-Form Video Counter screen. It shows 186 videos today and a chart for the week."
+  marks={[
+    { x: 84, y: 9.2, w: 13, h: 4.6, label: 'Switch', note: 'Turn the counter on or off.' },
+    { x: 4, y: 23, w: 92, h: 10.4, label: 'Videos today' },
+    { x: 4, y: 35, w: 92, h: 26, label: 'Week chart', note: 'Tap the arrows to see other weeks.' },
+    { x: 4, y: 67.8, w: 92, h: 11.4, label: 'Show counter only at checkpoints' },
+  ]}
+/>
 
-## Read the statistics
+## Show the counter only now and then
 
-![The Short-Form Video Counter screen with a total for today and a weekly chart](../assets/video-counter-screen.png)
-*The screen shows the current daily total and the weekly history.*
+By default, the counter is on the screen all the time. To show it only after a number of videos, turn on **Show counter only at checkpoints**. Then set the **Checkpoint interval**. For example, every 10 videos.
 
-The screen contains these values:
+## Change how the counter looks
 
-- **TOTAL TODAY** is the number of short-form videos for the current day.
-- The weekly chart shows one bar for each day.
+Scroll down to change the counter.
 
-Use the arrows below the chart to show a different week.
-
-## Change the appearance
-
-Scroll to **Appearance**. Configure these controls:
-
-- **Text Size** changes the counter size.
-- **Text Opacity** changes the counter visibility.
-- **Background Color** changes the background behind the counter.
+<Screen
+  name="video-counter-look"
+  alt="Settings for the counter text, color, background and position."
+  marks={[
+    { x: 4, y: 12.2, w: 92, h: 22, label: 'Text size and opacity' },
+    { x: 4, y: 36.4, w: 92, h: 11.4, label: 'Counter text color' },
+    { x: 4, y: 54.4, w: 92, h: 20, label: 'Counter background', note: 'The color and opacity behind the number.' },
+    { x: 4, y: 86.2, w: 92, h: 5.4, label: 'Set counter position', note: 'Drag the counter to where you want it.' },
+  ]}
+/>

@@ -1,0 +1,79 @@
+---
+title: Nudges
+description: Curbox sends you a short reminder when you scroll for too long. It does not block anything.
+sidebar:
+  order: 10
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+A **nudge** is a short, friendly notification. Curbox sends it when you scroll for a long time, watch many short videos, or open the same apps again and again. Then you can choose what to do next.
+
+Nudges do not block anything. They are a good start if blocks feel too strict.
+
+<Where path="Reducers > Self awareness > Nudges" />
+
+## Turn on nudges
+
+<Steps>
+
+1. Tap **Reducers**. Scroll down and tap **Self awareness** to open the section.
+
+2. Tap **Nudges**.
+
+3. Turn on **Send me nudges**.
+
+4. Under **How often**, select **Chill**, **Balanced** or **Strict**.
+
+</Steps>
+
+<Screen
+  name="nudges"
+  alt="The Nudges screen. Send me nudges is on. Balanced is selected."
+  marks={[
+    { x: 4, y: 24.2, w: 92, h: 5, label: 'Send me nudges', note: 'The main switch.' },
+    { x: 4, y: 34.8, w: 92, h: 9.8, label: 'How often' },
+    { x: 4, y: 47.6, w: 92, h: 9.8, label: 'Apps to skip', note: 'Curbox never nudges you in these apps.' },
+    { x: 4, y: 61.4, w: 92, h: 22, label: 'Your why', note: 'Your own reason to use your phone less. Curbox uses your words in the nudges.' },
+  ]}
+/>
+
+| Level | When you get a nudge | Nudges each day |
+| --- | --- | --- |
+| **Chill** | After about 30 minutes of scrolling, or 40 short videos | 4 or fewer |
+| **Balanced** | After about 20 minutes of scrolling, or 25 short videos | 6 or fewer |
+| **Strict** | After about 12 minutes of scrolling, or 15 short videos | 10 or fewer |
+
+## Write your why
+
+Tap the box under **Your why**. Type why you want to use your phone less. For example, type `read more books`. Your own words work better than ours.
+
+## Bedtime nudges
+
+Turn on **Bedtime nudges** to get a reminder when you are still scrolling around bedtime. Tap **Bedtime** to set the time.
+
+To see a nudge now, tap **Show me an example**.
+
+<Screen
+  name="nudges-2"
+  alt="The lower part of the Nudges screen with Bedtime nudges and Show me an example."
+  marks={[
+    { x: 4, y: 51, w: 92, h: 19.6, label: 'Bedtime nudges' },
+    { x: 4, y: 74.4, w: 92, h: 5.4, label: 'Show me an example' },
+  ]}
+/>
+
+## How Curbox chooses the moment
+
+- Curbox watches social, video, game and news apps, and the apps in your active block groups.
+- Chat and email apps never count. Time that you spend typing does not count.
+- Curbox waits for a good moment, such as when you scroll to the next post.
+- Long videos and games get more time.
+- Curbox is quiet during calls and when Do Not Disturb is on.
+- If one type of nudge never helps you, Curbox sends it less often.
+
+<Aside type="tip">
+Nudges work well with the [Short video counter](../video-counter/) and [Mindful messages](../mindful-messages/).
+</Aside>

@@ -1,0 +1,398 @@
+---
+title: UI Hider scripts
+description: Write your own UI Hider scripts. A full guide to the script language, with examples.
+sidebar:
+  order: 6
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Where from '../../../components/Where.astro';
+
+This page is for people who know some programming. If you only want to use ready rules, read [Hide parts of apps](../hide-ui-elements/).
+
+A UI Hider script looks at the screen of one app. It finds parts of the screen, called **nodes**. Then it can cover a node, draw a cover anywhere, or press the back or home button.
+
+<Where path="Reducers > UI Hider (scripts) > Add script" />
+
+## How a script runs
+
+- Each script belongs to one app, which you name by its package name.
+- Curbox runs the script only when that app is on the screen.
+- Curbox runs the script again each time the screen changes.
+- After each run, Curbox shows only the covers that this run drew. You do not have to remove old covers.
+- Each run has limits. If a run takes too long, Curbox stops it.
+
+## Find the nodes on a screen
+
+To cover a part of an app, you must know its node. Use the **Node Picker** to find it.
+
+<Steps>
+
+1. On the **UI Hider (scripts)** screen, tap **Start Node Picker**.
+
+2. Open the app that you want to look at.
+
+3. Tap the **Node Picker** notification.
+
+4. Tap a part of the screen. The panel shows the node.
+
+5. Tap **Up** to select the parent node. Tap **Deeper** to select a child node.
+
+6. Tap **Copy** to copy the node details, such as its id and text.
+
+7. When you are done, tap **Close**. Or tap **Stop** in the notification.
+
+</Steps>
+
+## First example
+
+This script covers the Instagram home feed. The top bar and the bottom bar stay visible.
+
+```text
+# Only act inside Instagram
+if app != "com.instagram.android" {
+    return
+}
+
+top = find(id="com.instagram.android:id/action_bar_container")
+nav = find(id="com.instagram.android:id/tab_bar")
+
+# Cover the area between the two bars
+if top != null and nav != null {
+    y = top.bottom
+    height = nav.top - y
+    if height > 0 {
+        draw(0, y, screen.width, height)
+    }
+}
+```
+
+The script finds two nodes. It reads their positions on the screen. Then it draws a cover between them.
+
+## The language
+
+### Comments
+
+A comment starts with `#`. Curbox ignores the rest of the line.
+
+```text
+# This is a comment
+x = 5   # This is also a comment
+```
+
+### Values
+
+| Type | Examples |
+| --- | --- |
+| Number | `5`, `3.14`, `-200` |
+| String | `"hello"`, `"com.instagram.android"` |
+| Boolean | `true`, `false` |
+| Null | `null` means that there is no value |
+| List | `[1, 2, 3]`, or the result of `findAll(...)` |
+| Node | A part of the screen, from `find()`, `root()` or a node method |
+
+Strings can use `\n`, `\t`, `\"` and `\\`.
+
+### Variables
+
+Use `=` or `:=` to give a variable a value. You do not declare a variable first.
+
+```text
+x = 10
+name = "feed"
+x = x + 1
+```
+
+### Operators
+
+| Type | Operators |
+| --- | --- |
+| Math | `+`, `-`, `*`, `/`, `%` |
+| Compare | `==`, `!=`, `<`, `<=`, `>`, `>=` |
+| Logic | `and`, `or`, `not` |
+| Group | `( ... )` |
+
+- If one side of `+` is a string, `+` joins the two values. For example, `"y=" + 5` gives `"y=5"`.
+- `and` and `or` stop as soon as they know the result.
+- Only `false` and `null` are false. All other values are true, also `0` and `""`.
+
+### Lists and ranges
+
+A list index starts at `0`.
+
+```text
+nums = [10, 20, 30]
+first = nums[0]
+count = len(nums)
+```
+
+A range includes its start and excludes its end. Thus, `0..3` gives `0`, `1` and `2`.
+
+### Conditions
+
+```text
+if x > 100 {
+    log("big")
+} else if x > 10 {
+    log("medium")
+} else {
+    log("small")
+}
+```
+
+### Loops
+
+```text
+for i in 0..10 {
+    log(i)
+}
+
+for button in findAll(class="android.widget.Button") {
+    log(button.text)
+}
+
+i = 0
+while i < 5 {
+    i = i + 1
+}
+```
+
+Use `break` to stop a loop. Use `continue` to go to the next turn of the loop.
+
+### Functions
+
+Use `fn` to make a function.
+
+```text
+fn area(node) {
+    return node.w * node.h
+}
+
+banner = find(id="com.app:id/banner")
+if banner != null and area(banner) > 50000 {
+    hide(banner)
+}
+```
+
+A function without a `return` value gives `null`. A `return` outside a function stops the script.
+
+## What a script can read
+
+### The app and the screen
+
+| Value | What it is |
+| --- | --- |
+| `app` | The package name of the app on the screen |
+| `screen.width`, `screen.height` | The screen size in pixels |
+| `event.type` | What changed: `window_state`, `content`, `scrolled`, `clicked`, `selected` or `other` |
+| `event.package` | The same as `app` |
+| `event.text` | The text of the event, or `null` |
+| `event.class` | The class name of the node that changed, or `null` |
+
+### Find nodes
+
+- `root()` gives the top node of the screen.
+- `find(...)` gives the first node that matches, or `null`.
+- `findAll(...)` gives a list of all nodes that match. The list can be empty.
+- `node.find(...)` and `node.findAll(...)` look only inside that node.
+
+You tell `find` what to look for with **selectors**. If you use more than one selector, a node must match all of them.
+
+| Selector | A node matches if |
+| --- | --- |
+| `id=` | Its view id is the same as the value |
+| `text=` | Its text is the same as the value |
+| `desc=` | Its content description is the same as the value |
+| `class=` | Its class name is the same as the value |
+| `textContains=` | Its text contains the value. Upper and lower case do not matter. |
+| `descContains=` | Its content description contains the value. Upper and lower case do not matter. |
+| `clickable=`, `scrollable=`, `selected=`, `checked=` | Its state is the same as the value (`true` or `false`) |
+| `path=` | It is at the end of this path of children. Read the next section. |
+
+```text
+feed = find(id="com.instagram.android:id/feed")
+likes = findAll(descContains="like")
+firstButton = find(clickable=true)
+```
+
+#### Find a node by its path
+
+Some apps do not give their nodes an id. Then you can find a node by its place among the children.
+
+A path has steps with `>` between them. Each step is a full class name and an index in brackets. The index counts only the children of that class. `[*]` means all children of that class.
+
+```text
+# The first TextView that is a child of the node
+title = node.find(path="android.widget.TextView[0]")
+
+# All TextViews in the second LinearLayout below the root
+labels = findAll(path="android.widget.FrameLayout[0]>android.widget.LinearLayout[1]>android.widget.TextView[*]")
+```
+
+### Match text in all languages
+
+The text on the screen changes with the language of the phone. `appString("name")` gives the text of a string resource from the app, in the language of the phone.
+
+```text
+forYou = appString("guide_tab_title_for_you")
+if forYou != null and find(desc=forYou, selected=true) != null {
+    # The For You tab is selected, in any language
+}
+```
+
+`appString` gives `null` if it cannot find the app or the string.
+
+### Node properties
+
+| Group | Properties |
+| --- | --- |
+| What it is | `id`, `text`, `desc`, `class`, `path` |
+| Position | `x`, `y`, `left`, `top`, `right`, `bottom` |
+| Size | `w`, `h`, `width`, `height` |
+| Center | `cx`, `cy` |
+| State | `clickable`, `scrollable`, `checked`, `selected`, `focused`, `enabled`, `visible` |
+| Children | `childCount` |
+| Place in a list or grid | `rowIndex`, `rowSpan`, `columnIndex`. These are `null` if the node is not in a list or grid. |
+
+The `path` property shows where the node is, for example `FrameLayout[0]/RecyclerView[1]`. Use it to learn about a screen. It is not in the same form as the `path=` selector.
+
+### Node methods
+
+| Method | What it gives |
+| --- | --- |
+| `node.child(i)` | The child at index `i`, or `null` |
+| `node.children()` | A list of the direct children |
+| `node.parent()` | The parent, or `null` |
+| `node.find(...)`, `node.findAll(...)` | Nodes inside this node |
+| `node.subtreeText(maxDepth, maxChars)` | All the text in the node and its children, as one string |
+| `node.hide(color=, touch=)` | Covers the node |
+
+`subtreeText` is useful when an app puts its text in many small nodes. Both arguments are optional. You can also write `subtreeText(node, maxDepth, maxChars)`.
+
+```text
+card = find(id="com.app:id/post_card")
+if card != null and containsIgnoreCase(card.subtreeText(4, 500), "sponsored") {
+    hide(card)
+}
+```
+
+## What a script can do
+
+| Function | What it does |
+| --- | --- |
+| `draw(x, y, w, h, color=, touch=, key=)` | Draws a cover at this position, in pixels |
+| `hide(node, color=, touch=)` | Covers a node |
+| `back()` | Presses the back button |
+| `home()` | Presses the home button |
+| `log(...)` | Writes a message to the log |
+
+The options for `draw` and `hide`:
+
+| Option | What it does |
+| --- | --- |
+| `color=` | The color of the cover, as a hex value such as `"#101010"` or `"#80000000"`. The default follows the light or dark theme. |
+| `touch=` | `true` blocks taps on the cover. `false` lets taps go through. |
+| `key=` | A name for the cover. With a name, the cover moves more smoothly when the screen changes. |
+
+```text
+# Cover the top 120 pixels, but let taps go through
+draw(0, 0, screen.width, 120, color="#101010", touch=false)
+
+# Leave a screen that has a Reels tab
+if find(id="com.app:id/reels_tab") != null {
+    back()
+}
+```
+
+## Helper functions
+
+| Group | Functions |
+| --- | --- |
+| Math | `min(...)`, `max(...)`, `abs(x)`, `floor(x)`, `ceil(x)`, `round(x)`, `sqrt(x)`, `pow(base, exp)`, `clamp(value, low, high)` |
+| Text | `len(x)`, `str(x)`, `lower(s)`, `containsIgnoreCase(a, b)`, `matchesRegex(s, pattern, flags)` |
+| Numbers | `int(x)` |
+| Lists | `len(x)`, `range(n)`, `range(start, end)` |
+| App text | `appString(name)` |
+
+- `min` and `max` take many numbers, or one list.
+- `lower(s)` gives the text in lower case.
+- `containsIgnoreCase(a, b)` is `true` if `a` contains `b`, in upper or lower case.
+- `matchesRegex(s, pattern, flags)` is `true` if the pattern matches a part of `s`. `flags` is optional. It can have `i` (ignore case), `m` (multiline), `s` (dot matches new lines) and `u` (Unicode).
+
+```text
+title = find(id="com.app:id/title")
+if title != null and matchesRegex(title.text, "^(ad|sponsored)\\b", "i") {
+    hide(title.parent())
+}
+```
+
+## Keep values between runs
+
+Each script has its own storage. Use it for values that are slow to get and do not change often.
+
+| Function | What it does |
+| --- | --- |
+| `save(key, value)` | Saves a number, string, Boolean or list |
+| `load(key)` | Gives the saved value, or `null` |
+| `has(key)` | Gives `true` if the key has a value |
+| `remove(key)` | Removes the value |
+
+```text
+forYou = load("forYouLabel")
+if forYou == null {
+    forYou = appString("guide_tab_title_for_you")
+    if forYou != null {
+        save("forYouLabel", forYou)
+    }
+}
+```
+
+<Aside type="caution">
+Do not save a node. A node is good only during the run that found it. Save a property of the node, such as its text. Do not save positions, because they change when you scroll.
+</Aside>
+
+## Limits
+
+Each run has these limits:
+
+- About 40 milliseconds of time
+- A maximum number of steps
+- A maximum number of nodes to look at
+- A maximum depth of function calls
+- A maximum number of covers
+
+If a run reaches a limit, Curbox stops the run. Curbox keeps working, and writes a warning to the log.
+
+## Find mistakes
+
+- Check that `find()` did not give `null` before you read a property.
+- After the app updates, check that its view ids are the same.
+- Remember that a range does not include its end.
+- Draw each cover in every run. A cover that a run does not draw goes away.
+- Use `return` early when the screen is not the one that you want.
+- Use `find(id=...)` when the node has an id. It is the fastest search.
+- Keep loops small. Curbox runs your script many times each second.
+
+Curbox writes `log()` messages and errors to the Android log with the tag `UiHider`. To read them, connect your phone to a computer and run this command:
+
+```bash
+adb logcat -s UiHider
+```
+
+## Short list of everything
+
+```text
+# Context:   app  screen.width  screen.height  event.type  event.package  event.text  event.class
+# Find:      root()  find(<selectors>)  findAll(<selectors>)  node.find(...)  node.findAll(...)
+# Selectors: id text desc class textContains descContains clickable scrollable selected checked path
+# Node:      id text desc class path  x y left top right bottom w h width height cx cy  childCount
+#            rowIndex rowSpan columnIndex
+# State:     clickable scrollable checked selected focused enabled visible
+# Methods:   child(i)  children()  parent()  find(...)  findAll(...)  subtreeText(depth, chars)  hide(...)
+# Actions:   draw(x,y,w,h, color=, touch=, key=)  hide(node, ...)  back()  home()  log(...)
+# Helpers:   min max abs floor ceil round sqrt pow clamp  len int str range  lower
+#            containsIgnoreCase matchesRegex  appString  subtreeText(node, depth, chars)
+# Storage:   save(key, value)  load(key)  has(key)  remove(key)
+# Control:   if  else if  else  while  for x in <list|a..b>  break  continue  return
+# Functions: fn name(args) { ... return ... }
+```

@@ -1,0 +1,151 @@
+---
+title: How to set up Curbox Commitment Lock
+description: Commitment Lock stops Curbox from being uninstalled, stopped or turned off. Set it up with Shizuku or a computer.
+sidebar:
+  label: Commitment Lock
+  order: 22
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import Where from '../../../components/Where.astro';
+
+**Commitment Lock** is a free helper app for Curbox. While it is locked, you cannot get around Curbox:
+
+- You cannot uninstall Curbox, force stop it or clear its data.
+- You cannot turn off the Curbox accessibility permission. If it turns off, it turns on again by itself.
+- You cannot erase the phone from Settings, start in safe mode or switch to another user.
+
+When it is set up, Curbox can also pause apps and make the screen gray without Shizuku.
+
+<Aside type="danger" title="Read this before you start">
+Commitment Lock is strong on purpose. It can lock you out of parts of your own phone, and an unlock can take days. If you lose your password, it is possible that you must erase your phone to get out. Back up your important files first. You must be 18 or older, or have a parent or guardian agree for you.
+</Aside>
+
+## Before you start
+
+- Use Curbox without the lock for a few days. Lock it only when your limits feel right.
+- Commitment Lock is not in the Google Play version of Curbox. Get Curbox from F-Droid or GitHub. Read [Install Curbox](../../getting-started/install/).
+- Your phone must have only one user. Remove other users, guest users, work profiles and spaces such as Secure Folder, Second space or Dual apps.
+
+## Step 1: Get the app
+
+<Where path="Reducers > Advanced > Tamper protection > Commitment lock" />
+
+<Steps>
+
+1. Tap **Reducers**. Scroll down and tap **Advanced**. Then tap **Tamper protection**.
+
+2. Turn on **Commitment lock**.
+
+3. Curbox tells you to get the Commitment Lock app. Follow the link, or open [curbox.app/anti-uninstall](https://curbox.app/anti-uninstall).
+
+4. Install the Commitment Lock app.
+
+5. Open Commitment Lock. Read the terms. Then tap **I agree**.
+
+</Steps>
+
+## Step 2: Set it up
+
+Commitment Lock must become the **device owner** of your phone. Android allows this only with Shizuku or a computer. You do this one time.
+
+<Tabs>
+<TabItem label="With Shizuku (easier)">
+
+<Steps>
+
+1. Install and start Shizuku. Read [Set up Shizuku](../../settings/shizuku/).
+
+2. Open Commitment Lock. Tap **Set up with Shizuku**.
+
+3. Shizuku asks for permission. Tap **Allow all the time**.
+
+4. Wait a few seconds. Commitment Lock shows **All set**.
+
+</Steps>
+
+With Shizuku, you stay signed in to all your accounts.
+
+</TabItem>
+<TabItem label="With a computer">
+
+<Steps>
+
+1. On your phone, open **Settings > Accounts**. Sign out of every account. You can sign in again after setup.
+
+2. Turn on **USB debugging** in **Developer options**.
+
+3. Connect your phone to a computer that has [ADB](https://developer.android.com/tools/releases/platform-tools).
+
+4. On the computer, run this command one time:
+
+   ```bash
+   adb shell "pm grant neth.iecal.curbox.antiuninstall android.permission.WRITE_SECURE_SETTINGS; dpm set-device-owner neth.iecal.curbox.antiuninstall/.AdminReceiver"
+   ```
+
+5. Sign in to your accounts again.
+
+</Steps>
+
+</TabItem>
+</Tabs>
+
+## Step 3: Choose how to unlock, then lock
+
+<Steps>
+
+1. Select how you want to unlock later:
+
+   - **Wait some days**: when you want to unlock, you must wait first. Select **1 day**, **3 days**, **1 week**, **2 weeks**, **1 month** or **Other**. You can stop the wait at any time.
+   - **Password**: the lock opens when you type the password. Give the password to a friend, so that you cannot unlock alone.
+
+2. Optional: turn on **Also turn off USB debugging**. With USB debugging, a person with a computer can get around the lock. Apps that need it, such as Shizuku, stop working until you unlock.
+
+3. Tap **Lock**.
+
+</Steps>
+
+Commitment Lock shows **Locked**. A notification shows **Curbox is protected**.
+
+<Aside type="caution" title="Keep your password safe">
+If you lose your password, you cannot unlock the app. Nobody has to help you. Write the password down, or give it to a person that you trust.
+</Aside>
+
+## Unlock
+
+<Steps>
+
+1. Open Commitment Lock. Tap **Unlock**.
+
+2. If you use **Wait some days**, tap **Start waiting**. The app unlocks when the wait ends. To stop, tap **Keep it locked**.
+
+3. If you use **Password**, type the password.
+
+</Steps>
+
+## Remove Commitment Lock
+
+<Steps>
+
+1. Unlock Commitment Lock.
+
+2. Tap **Remove this app**. Then confirm.
+
+3. Uninstall Commitment Lock like a normal app.
+
+</Steps>
+
+## Setup did not work
+
+| Message | What to do |
+| --- | --- |
+| **Accounts signed in on this phone are blocking setup.** | Sign out of all accounts in Settings. Set up. Then sign in again. Or use Shizuku. |
+| **This phone has another user or a separate space for apps** | Remove the other user, guest, work profile, Secure Folder, Second space or Dual apps. |
+| **Another app already manages this phone as its device owner** | A phone can have only one device owner. This is common on work or school phones. |
+| **Curbox is already the device owner** | In Curbox, open **Keep Curbox running**. Tap **Turn off device admin**. Then try again. |
+| **Your phone blocked the setup.** | On Xiaomi, Redmi and POCO phones, turn on **USB debugging (Security settings)** in Developer options. Then try again. |
+| **Shizuku stopped before setup finished.** | Start Shizuku again. Then try again. |
+
+<Aside type="note" title="Android 10 and older">
+On Android 10 and older, Curbox can still be cleared in Settings. This erases its rules.
+</Aside>

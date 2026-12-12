@@ -1,0 +1,124 @@
+---
+title: Make your first block
+description: Block one app after a time limit each day. This is the most common way to use Curbox.
+sidebar:
+  order: 5
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+This guide shows you how to give yourself 30 minutes of Instagram each day. After 30 minutes, Curbox blocks Instagram until the next day. You can use the same steps for any app.
+
+In Curbox, a block is called a **group**. A group is a list of apps and websites, and the rules for them.
+
+<Where path="Reducers > Apps and Websites" />
+
+## Make the group
+
+<Steps>
+
+1. Tap **Reducers**. Then tap **Apps and Websites**.
+
+2. Tap **Make my own**. If you already have a group, tap **+** at the bottom right.
+
+   <Screen
+     name="apps-websites-empty"
+     alt="The Apps and Websites screen with no groups. It shows two buttons."
+     marks={[
+       { x: 22, y: 58.8, w: 56, h: 5.4, label: 'Show smart suggestions', note: 'Curbox suggests groups for you. Read the next section.' },
+       { x: 31, y: 66.3, w: 38, h: 3.4, label: 'Make my own', note: 'Start with an empty group.' },
+     ]}
+   />
+
+3. Tap **Name** and type a name. For example, type `Social media`.
+
+4. Tap **Select Apps**. Tap the box next to each app that you want to block. Then tap **Save**.
+
+   <Screen
+     name="select-apps"
+     alt="The Select Apps list. Each app has a box to tap."
+     marks={[
+       { x: 3, y: 11, w: 94, h: 5.4, label: 'Search apps', note: 'Type the name of an app to find it quickly.' },
+       { x: 82.6, y: 28.5, w: 7.4, h: 3.8, label: 'Box', note: 'Tap the box to add the app to the group.' },
+       { x: 64.5, y: 88.2, w: 30, h: 6.8, label: 'Save' },
+     ]}
+   />
+
+5. Tap **Usage Limit during active hours**.
+
+6. Tap **30 min**. Then tap **Done**.
+
+   <Screen
+     name="usage-limit"
+     alt="The Usage limit panel. The 1 hour button is selected. You get 1 hour each day."
+     marks={[
+       { x: 5, y: 63.5, w: 89, h: 4.8, label: 'Same every day', note: 'Or select Different each day to set a limit for each day of the week.' },
+       { x: 5, y: 70.4, w: 89, h: 7.4, label: 'Hours and Minutes', note: 'Type a limit here.' },
+       { x: 5, y: 79.2, w: 89, h: 4, label: 'Quick picks', note: 'Or tap one of these.' },
+       { x: 35, y: 90.2, w: 30, h: 4, label: 'Done' },
+     ]}
+   />
+
+7. Tap **Done** at the bottom of the screen.
+
+</Steps>
+
+The group is now on. Open Instagram and use it. After 30 minutes, Curbox shows a warning screen and you cannot use the app.
+
+<Screen
+  name="apps-websites-create"
+  alt="The Create App Group screen with all its options."
+  caption="All the options in a group. You do not have to use all of them."
+  marks={[
+    { x: 4, y: 15.2, w: 92, h: 6, label: 'Name' },
+    { x: 4, y: 27.8, w: 92, h: 5.6, label: 'Select Apps', note: 'The apps to block.' },
+    { x: 4, y: 35.2, w: 92, h: 5.6, label: 'Add websites and keywords', note: 'Websites to block. Read Block websites.' },
+    { x: 4, y: 47.8, w: 92, h: 5.6, label: 'Active Hours', note: 'When the group is on. The default is all day, every day.' },
+    { x: 4, y: 55.2, w: 92, h: 5.6, label: 'Usage Limit during active hours', note: 'How much time you get. With no limit, the apps are blocked for all of the active hours.' },
+    { x: 4, y: 67.7, w: 92, h: 5.6, label: 'Configure Warning Screen', note: 'What you must do to get in. Read The warning screen.' },
+    { x: 61, y: 86.8, w: 30, h: 6.3, label: 'Done', note: 'Save the group.' },
+  ]}
+/>
+
+<Aside type="tip" title="Start small">
+Start with one app and a limit that is easy. Make the rule stricter after one week. A rule that is too strict makes you want to turn it off.
+</Aside>
+
+## Let Curbox suggest a block
+
+Curbox can look at how you use your phone. Then it suggests groups that fit your habits. For example, it can suggest that you block social media for the first hour after you wake up.
+
+<Steps>
+
+1. Tap **Usage**. Then tap **Smart groups** at the bottom right.
+
+   You can also tap **Show smart suggestions** on the **Apps and Websites** screen.
+
+2. Read the suggestion. To see the reason for it, tap **Why this?**.
+
+3. Tap **Use this** to make the group. Tap **Skip** to see the next suggestion.
+
+</Steps>
+
+<Screen
+  name="smart-groups"
+  alt="A smart group suggestion called Calm mornings. It says: Fully blocked from 7:00 AM to 8:00 AM."
+  marks={[
+    { x: 4, y: 61.5, w: 92, h: 13.5, label: 'The suggestion', note: 'What Curbox blocks, and when.' },
+    { x: 38, y: 82.2, w: 24, h: 3.6, label: 'Why this?', note: 'The reason for the suggestion.' },
+    { x: 5, y: 89, w: 44, h: 5.2, label: 'Skip' },
+    { x: 51, y: 89, w: 45, h: 5.2, label: 'Use this' },
+  ]}
+/>
+
+<Aside type="note">
+Curbox needs about 3 days of your usage to make suggestions. To get suggestions on the first day, bring in your past screen time. Read [Usage stats](../../usage/usage-stats/#bring-in-your-past-screen-time).
+</Aside>
+
+## Next steps
+
+- Make it harder to get past a block. Read [The warning screen](../../unlock-challenges/overview/).
+- Block apps only at night or during work. Read [Block apps](../../reducers/app-pause/#block-apps-at-set-times).
+- Stop yourself from turning off the group in a weak moment. Read [Tamper protection](../../reducers/tamper-protection/).

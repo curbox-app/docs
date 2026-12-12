@@ -1,0 +1,49 @@
+---
+title: Sip & Stretch
+description: After a long time in your apps, your phone takes a short break. Drink water, stand up and stretch.
+sidebar:
+  order: 16
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+**Sip & Stretch** gives your body a break. When you spend too long in the apps that you pick, your phone takes a short break. All apps are blocked until the break ends. Use the time to drink water, stand up and stretch.
+
+<Where path="Reducers > Self awareness > Sip & Stretch" />
+
+## Turn on Sip & Stretch
+
+<Steps>
+
+1. Tap **Reducers**. Scroll down and tap **Self awareness** to open the section.
+
+2. Tap **Sip & Stretch**.
+
+3. Turn on **Enable Sip & Stretch**.
+
+4. Tap **Select Apps**. Select the apps to watch. Then tap **Save**.
+
+5. Move the **Break after** slider to set the time before a break.
+
+6. Move the **Break length** slider to set the length of the break.
+
+</Steps>
+
+<Screen
+  name="sip-stretch"
+  alt="The Sip & Stretch screen. Break after is 30 min. Break length is 5 min."
+  marks={[
+    { x: 3, y: 24, w: 94, h: 4.6, label: 'Enable Sip & Stretch' },
+    { x: 3, y: 35.4, w: 94, h: 5.4, label: 'Select Apps' },
+    { x: 3, y: 44, w: 94, h: 12, label: 'Break after', note: 'Time in the apps before a break.' },
+    { x: 3, y: 57.6, w: 94, h: 11.6, label: 'Break length' },
+  ]}
+/>
+
+During a break, your phone shows **Time for a break**. Tap **Go to home screen** to leave. Your apps open again when the timer ends.
+
+<Aside type="note">
+Time away from these apps counts as rest. If you stay away as long as one break, the timer starts again from zero.
+</Aside>

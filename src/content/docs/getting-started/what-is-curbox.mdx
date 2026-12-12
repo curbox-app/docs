@@ -1,28 +1,54 @@
 ---
-title: What Is Curbox
-description: Learn what Curbox does and how it protects your data
+title: What is Curbox
+description: Curbox is a free Android app that helps you use your phone less. It blocks apps, websites, reels and shorts at the times you choose.
 sidebar:
   order: 1
 ---
 
-Curbox is an Android app that helps you reduce your screen time. You can set limits, block distractions, and monitor your device use.
+import { Aside } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
 
-## Main areas
+Curbox is a free app for Android phones. It helps you use your phone less.
 
-Curbox has three main areas:
+You choose the rules. Curbox makes the rules work. For example:
 
-- **Usage** shows your app use, website use, and short-form video use.
-- **Focus** blocks selected apps and websites during a timed session.
-- **Reducers** contains scheduled limits and prompts. Reducers can block apps, block content, or make an app less distracting.
+- Block Instagram after 30 minutes each day.
+- Block YouTube Shorts, but keep the rest of YouTube.
+- Block all social media apps from 10 PM to 7 AM.
+- Turn the screen gray when you open a game.
+
+## What Curbox can do
+
+Curbox has 4 tabs at the bottom of the screen.
+
+<Screen
+  name="usage-main"
+  alt="The Usage tab in Curbox. It shows 2 hours 48 minutes of screen time today and a list of apps."
+  marks={[
+    { x: 2.5, y: 90.4, w: 19, h: 6.8, label: 'Usage', note: 'See how much time you spend in each app.' },
+    { x: 27.5, y: 90.4, w: 19, h: 6.8, label: 'Focus', note: 'Block distractions for a set time, so you can work or study.' },
+    { x: 52.5, y: 90.4, w: 19, h: 6.8, label: 'Reducers', note: 'Make rules that block apps, websites, reels and shorts.' },
+    { x: 77.5, y: 90.4, w: 19, h: 6.8, label: 'Info', note: 'Change settings and get help.' },
+  ]}
+/>
+
+In this guide, a **reducer** is a tool that makes your phone less distracting. Each tool is on the **Reducers** tab.
 
 ## How Curbox works
 
-Curbox uses Android accessibility services to identify the app and content on the screen. When a configured rule applies, Curbox starts the action for that rule.
+Curbox uses an Android feature called **accessibility**. With this feature, Curbox can see which app or website is on your screen.
 
-For example, Curbox can show a warning screen when you open a blocked app. Your warning-screen configuration controls how you can continue.
+When you open something that a rule blocks, Curbox shows a **warning screen**. The warning screen stops you. Then you can go back, or you can do a task to get in. You choose how strict the warning screen is.
 
-Curbox stores its data on your device. Curbox does not request the Android internet permission.
+## Your data stays on your phone
 
-## Next step
+- Curbox does not have permission to use the internet.
+- Curbox does not show ads.
+- Curbox does not sell or send your data.
+- All your rules and usage history stay on your phone.
 
-Complete [Set Up Curbox](../setup/) before you configure a limit.
+Curbox is open source. This means that anyone can read the code and check what it does.
+
+<Aside type="tip" title="Next step">
+[Install Curbox](../install/). Then [set it up](../setup/). Setup takes about 2 minutes.
+</Aside>

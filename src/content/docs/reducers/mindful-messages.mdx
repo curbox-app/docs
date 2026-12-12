@@ -1,69 +1,70 @@
 ---
-title: Mindful Messages
-description: Show a configured message over selected apps
+title: Mindful messages
+description: Show a small note on top of the apps that you pick. The note can show how long you have been in the app.
 sidebar:
-  order: 7
+  order: 11
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-**Mindful Messages** shows your text over a selected app. The message stays visible while you use the app.
+A **mindful message** is a small note on top of an app. It tells you how long you have been there. Then you can stop and think. It does not block the app.
 
-Open **Gentle Prompts** in the **Reducers** list to configure Mindful Messages.
+<Where path="Reducers > Mindful Messages" />
 
-![A Mindful Message overlay with usage values](../assets/mindful_message.png)
-*A message can contain text and current usage values.*
-
-## Configure Mindful Messages
-
-![The Mindful Messages screen with app selection, a message field, and appearance controls](../assets/mindful-messages-screen.png)
-*The message field accepts one message on each line.*
+## Turn on mindful messages
 
 <Steps>
-1. **Open Gentle Prompts**
-   Tap **Reducers**. Then, tap **Gentle Prompts**.
 
-2. **Turn on Mindful Messages**
-   Turn on **Enable Mindful Messages**.
+1. Tap **Reducers**. Then tap **Mindful Messages**.
 
-3. **Select apps**
-   Tap **Select Apps**. Select the apps that must show a message.
+2. Turn on **Show mindful messages**.
 
-4. **Enter messages**
-   Enter the text in **MESSAGES**. Put each message on a separate line.
+3. Tap **Select Apps**. Select the apps where the note shows. Then tap **Save**.
 
-5. **Add placeholders (optional)**
-   Add one or more placeholders from the reference table.
+4. Write your message in the box under **Your message**.
+
 </Steps>
 
-## Placeholder reference
+<Screen
+  name="mindful-messages"
+  alt="The Mindful Messages screen with a preview of the note."
+  marks={[
+    { x: 84, y: 13.6, w: 13, h: 4.2, label: 'Show mindful messages', note: 'The main switch.' },
+    { x: 3, y: 35.4, w: 94, h: 5, label: 'Select Apps', note: 'The note shows only in these apps.' },
+    { x: 3, y: 47.8, w: 94, h: 18.8, label: 'Preview', note: 'How the note looks. The numbers are only examples.' },
+    { x: 3, y: 68.4, w: 94, h: 13.6, label: 'Your message', note: 'The text of the note.' },
+    { x: 3, y: 85.4, w: 36, h: 4.8, label: '+ Add live info' },
+  ]}
+/>
 
-Curbox replaces a placeholder with its current value when it shows the message.
+## Add live info
 
-| Placeholder | Value |
-|---|---|
-| `{app_usage_today}` | Use duration for the current app today |
-| `{screentime_today}` | Total screen time today |
-| `{live_session_duration}` | Continuous duration in the current app |
-| `{reel_count}` | Number of short-form videos today |
+**Live info** is a value that fills in by itself and stays up to date. For example, your screen time today.
 
-Example:
+<Steps>
 
-```text
-Complete the planned task.
-App use today: {app_usage_today}
-Screen time today: {screentime_today}
-Current session: {live_session_duration}
-```
+1. Tap **+ Add live info**.
 
-## Change the appearance
+2. Select a value from the list.
 
-Scroll to **Appearance**. Configure these controls:
+</Steps>
 
-- **Text Size** changes the text size.
-- **Text Opacity** changes the text visibility.
-- **Background Color** changes the overlay background.
+Curbox adds the value to your message. On the screen, the value shows the real number.
 
-<Aside type="tip">
-Use high contrast between the text and the background. Check the message in each selected app.
-</Aside>
+| Group | Live info |
+| --- | --- |
+| **About the app you are in** | App name, Time in app today, Time in app yesterday, Times opened today, Time this visit, Time left before block |
+| **About your whole phone** | Screen time today, Screen time yesterday, Time in all picked apps today |
+| **Short videos** | Short videos watched today, Short videos left |
+| **Your blocking groups** | Time in a group today, Time in a group yesterday |
+
+<Screen
+  name="mindful-live-info"
+  alt="The Add live info list. It has values about the app and about the whole phone."
+  marks={[
+    { x: 9, y: 19, w: 82, h: 45, label: 'About the app you are in' },
+    { x: 9, y: 66.5, w: 82, h: 14, label: 'About your whole phone', note: 'Scroll down to see more.' },
+  ]}
+/>

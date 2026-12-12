@@ -8,7 +8,8 @@ import sitemap from '@astrojs/sitemap';
 // Canonical site + project identifiers, used for SEO + AI/LLM discoverability.
 // This is the documentation subsite, served at curbox.app/docs/.
 const SITE_URL = 'https://curbox.app/docs/';
-const REPO_URL = 'https://github.com/nethical6/curbox';
+const REPO_URL = 'https://github.com/curbox-app/curbox-android';
+const DOCS_REPO_URL = 'https://github.com/curbox-app/docs';
 const SITE_DESCRIPTION =
   'Curbox is a free, open-source (FOSS) Android app for reducing screentime and building healthier digital habits. It blocks or slows down distracting apps, short-form video (Reels/Shorts), and websites — entirely on-device, with no internet permission and no data collection.';
 
@@ -52,6 +53,90 @@ const structuredData = {
   ],
 };
 
+// The sidebar. Groups follow what a person wants to do, in the order a new
+// user meets them. Every slug that the Curbox app links to must stay valid:
+// focus/focus-mode, reducers/{overview,app-pause,auto-dnd,grayscale,
+// hide-ui-elements,mindful-messages,settings-change-delay,tamper-protection,
+// video-counter} and usage/usage-stats.
+export const sidebar = [
+  {
+    label: 'Start here',
+    items: [
+      { label: 'What is Curbox', slug: 'getting-started/what-is-curbox' },
+      { label: 'Install Curbox', slug: 'getting-started/install' },
+      { label: 'Set up Curbox', slug: 'getting-started/setup' },
+      { label: 'Find your way around', slug: 'getting-started/find-your-way' },
+      { label: 'Make your first block', slug: 'getting-started/first-block' },
+      { label: 'Words in this guide', slug: 'getting-started/words' },
+    ],
+  },
+  {
+    label: 'Block apps and content',
+    items: [
+      { label: 'All blocking tools', slug: 'reducers/overview' },
+      { label: 'Block apps', slug: 'reducers/app-pause' },
+      { label: 'Block websites', slug: 'reducers/keyword-blocker' },
+      { label: 'Block reels and shorts', slug: 'reducers/short-form-video' },
+      { label: 'Hide parts of apps', slug: 'reducers/hide-ui-elements' },
+      { label: 'UI Hider scripts', slug: 'reducers/ui-hider-scripts' },
+    ],
+  },
+  {
+    label: 'Getting back in',
+    items: [
+      { label: 'The warning screen', slug: 'unlock-challenges/overview' },
+      { label: 'Ask a friend', slug: 'unlock-challenges/ask-a-friend' },
+    ],
+  },
+  {
+    label: 'Focus',
+    items: [
+      { label: 'Focus mode', slug: 'focus/focus-mode' },
+      { label: 'Beats, timelapse and cards', slug: 'focus/focus-extras' },
+      { label: 'Focus stats and NFC tags', slug: 'focus/focus-stats' },
+    ],
+  },
+  {
+    label: 'Gentle nudges',
+    items: [
+      { label: 'Nudges', slug: 'reducers/nudges' },
+      { label: 'Mindful messages', slug: 'reducers/mindful-messages' },
+      { label: 'Short video counter', slug: 'reducers/video-counter' },
+      { label: 'Grayscale', slug: 'reducers/grayscale' },
+      { label: 'Auto DND', slug: 'reducers/auto-dnd' },
+      { label: 'Scheduled notifications', slug: 'reducers/scheduled-notifications' },
+      { label: 'Sip & Stretch', slug: 'reducers/sip-and-stretch' },
+      { label: 'Urge surfing', slug: 'reducers/urge-surfing' },
+    ],
+  },
+  {
+    label: 'See your time',
+    items: [
+      { label: 'Usage stats', slug: 'usage/usage-stats' },
+      { label: 'Advanced analytics', slug: 'usage/advanced-analytics' },
+    ],
+  },
+  {
+    label: 'Protect your rules',
+    items: [
+      { label: 'Tamper protection', slug: 'reducers/tamper-protection' },
+      { label: 'Wait before looser rules', slug: 'reducers/settings-change-delay' },
+      { label: 'Commitment Lock', slug: 'reducers/commitment-lock' },
+      { label: 'Keep Curbox running', slug: 'reducers/keep-curbox-running' },
+    ],
+  },
+  {
+    label: 'Settings and help',
+    items: [
+      { label: 'Settings', slug: 'settings/settings' },
+      { label: 'Back up and move phones', slug: 'settings/backup' },
+      { label: 'Set up Shizuku', slug: 'settings/shizuku' },
+      { label: 'Curbox API', slug: 'reducers/curbox-api' },
+      { label: 'Problems and fixes', slug: 'help/troubleshooting' },
+    ],
+  },
+];
+
 // https://astro.build/config
 export default defineConfig({
   // Served as a subsite under the main custom domain (curbox.app/docs/).
@@ -75,6 +160,18 @@ export default defineConfig({
       social: {
         github: REPO_URL,
       },
+      editLink: {
+        baseUrl: `${DOCS_REPO_URL}/edit/main/`,
+      },
+      expressiveCode: {
+        themes: ['github-dark-default', 'github-light-default'],
+        styleOverrides: {
+          borderRadius: '0.75rem',
+          codeFontFamily: "'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace",
+          codeFontSize: '0.86rem',
+          frames: { shadowColor: 'transparent' },
+        },
+      },
       // Injected into <head> of every docs page for SEO + AI/LLM crawling.
       head: [
         {
@@ -89,6 +186,18 @@ export default defineConfig({
           tag: 'script',
           attrs: { type: 'application/ld+json' },
           content: JSON.stringify(structuredData),
+        },
+        { tag: 'link', attrs: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
+        {
+          tag: 'link',
+          attrs: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'stylesheet',
+            href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap',
+          },
         },
         {
           tag: 'script',
@@ -108,52 +217,12 @@ posthog.init('phc_CoWQ2X7F68VxjSBEPr888kvU23pydNvcaMt7aLFz5uub', {
 });`,
         },
       ],
-      customCss: [
-        './src/styles/custom.css',
-      ],
-      sidebar: [
-        {
-          label: 'Getting Started',
-          items: [
-            { label: 'What Is Curbox', slug: 'getting-started/what-is-curbox' },
-            { label: 'Set Up Curbox', slug: 'getting-started/setup' },
-          ],
-        },
-        {
-          label: 'Focus',
-          items: [
-            { label: 'Focus Mode', slug: 'focus/focus-mode' },
-          ],
-        },
-        {
-          label: 'Reducers',
-          items: [
-            { label: 'Overview', slug: 'reducers/overview' },
-            { label: 'App Pause', slug: 'reducers/app-pause' },
-            { label: 'Short-Form Video Content', slug: 'reducers/short-form-video' },
-            { label: 'Keywords and Websites', slug: 'reducers/keyword-blocker' },
-            { label: 'Hide UI Elements', slug: 'reducers/hide-ui-elements' },
-            { label: 'Auto DND', slug: 'reducers/auto-dnd' },
-            { label: 'Mindful Messages', slug: 'reducers/mindful-messages' },
-            { label: 'Short-Form Video Counter', slug: 'reducers/video-counter' },
-            { label: 'Grayscale Filter', slug: 'reducers/grayscale' },
-            { label: 'Settings Change Delay', slug: 'reducers/settings-change-delay' },
-            { label: 'Tamper Protection', slug: 'reducers/tamper-protection' },
-          ],
-        },
-        {
-          label: 'Unlock Challenges',
-          items: [
-            { label: 'Overview', slug: 'unlock-challenges/overview' },
-          ],
-        },
-        {
-          label: 'Usage',
-          items: [
-            { label: 'Usage Stats', slug: 'usage/usage-stats' },
-          ],
-        },
-      ],
+      customCss: ['./src/styles/custom.css'],
+      components: {
+        PageTitle: './src/components/overrides/PageTitle.astro',
+        SiteTitle: './src/components/overrides/SiteTitle.astro',
+      },
+      sidebar,
     }),
     tailwind({
       // Disable the default base styles so Starlight's styles take precedence

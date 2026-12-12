@@ -1,84 +1,172 @@
 ---
-title: Unlock Challenges
-description: How to choose what happens when you try to bypass a block in Curbox
+title: The warning screen
+description: When you open a blocked app, Curbox shows a warning screen. Choose how hard it is to get past it.
 sidebar:
   order: 1
 ---
 
-import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Flow from '../../../components/Flow.astro';
+import Where from '../../../components/Where.astro';
 
+When you open a blocked app, Curbox shows a **warning screen** on top of it. The warning screen gives you a moment to stop and think. Most of the time, you do not really want to open the app.
 
-When a block triggers in Curbox, a pause screen appears. **Warning Screen** controls what happens on that screen — whether you can get past it, how hard that is, and how long it takes.
+Each group has its own warning screen. You choose what you must do to get past it.
 
-You set the challenge inside each App Pause or Short-Form Video group by tapping **Configure Warning Screen**.
+<Where path="Reducers > Apps and Websites > a group > Configure Warning Screen" />
 
-## When is this screen shown?
-This screen gets triggered when you try accessing an app out of its schedule.
-For example, if I've set the blocking mode to Time based with an allowed schedule between 2 pm and 6 pm every day. This screen won't show up if I access the app between 2 pm
-and 9 pm. If I try to access the apps in this group anytime other than the schedule, this screen decides what has to be done.
+You can also set a warning screen for [Short-Form Video](../../reducers/short-form-video/) and for focus sessions.
 
-<Aside type="note">
-In case of "on each open" mode, this screen will be triggered every time you open the app. 
+## What you see
+
+<Flow label="The warning screen, before and after the wait">
+  <Screen
+    size="sm"
+    name="warning-card-breathe"
+    alt="The warning screen shows a message and a breathing timer with 13 seconds left."
+    caption="First, you wait and breathe."
+    marks={[
+      { x: 10, y: 35, w: 80, h: 13.5, label: 'Your message', note: 'A reminder that you write.' },
+      { x: 10, y: 49.5, w: 82, h: 9.5, label: 'Wait timer', note: 'Breathe in and out until it ends.' },
+    ]}
+  />
+  <Screen
+    size="sm"
+    name="warning-card-proceed"
+    alt="After the wait, the warning screen shows Cancel, Proceed and I'm struggling."
+    caption="Then you choose."
+    start={3}
+    marks={[
+      { x: 11, y: 49.3, w: 78, h: 5.4, label: 'Cancel', note: 'Close the app. This is the best choice most of the time.' },
+      { x: 11, y: 55.8, w: 78, h: 5.4, label: 'Proceed', note: 'Go into the app, or start the task.' },
+      { x: 30, y: 62.4, w: 40, h: 3.4, label: "I'm struggling", note: 'Get help to ride out the urge.' },
+    ]}
+  />
+</Flow>
+
+Read more about **I'm struggling** in [Urge surfing](../../reducers/urge-surfing/).
+
+## Choose how you get back in
+
+<Screen
+  name="warning-config"
+  alt="The Warning screen settings. It asks: How do you get back in?"
+  marks={[
+    { x: 4, y: 22.6, w: 92, h: 9.4, label: 'Make me do a task first', note: 'You must do a small task to get in. Recommended.' },
+    { x: 4, y: 33.2, w: 92, h: 7.2, label: 'Let me in without a task', note: 'Tap Proceed to get in. You can add a short wait.' },
+    { x: 4, y: 41.6, w: 92, h: 7.4, label: 'Never let me in', note: 'The app stays blocked. There is no way around it.' },
+    { x: 4, y: 56.6, w: 92, h: 16, label: 'Extra rules' },
+    { x: 4, y: 89.4, w: 92, h: 6, label: 'Save' },
+  ]}
+/>
+
+<Steps>
+
+1. Open the group. Then tap **Configure Warning Screen**.
+
+2. Under **How do you get back in?**, select one option.
+
+3. If you selected **Make me do a task first**, select a task under **Pick a task**.
+
+4. Set the time that you get. Read the next sections.
+
+5. Tap **Save**.
+
+</Steps>
+
+## Tasks
+
+A task breaks the habit of opening an app without thinking. Pick a task that takes some effort.
+
+| Task | What you must do |
+| --- | --- |
+| **Scan a code** | Scan a QR code or a barcode. For example, the barcode on a cereal box. Keep it in another room. |
+| **Type a sentence** | Copy a long sentence exactly. |
+| **Say why you are opening it** | Write a short reason. You can read your reasons later in the **Intent log**. |
+| **Tap an NFC tag** | Hold your phone near a small NFC sticker that you own. |
+| **Solve math problems** | Answer math questions. They get harder as you go. |
+| **Ask a friend** | Your friend sends you 4 words. They choose how much time you get. Read [Ask a friend](../ask-a-friend/). |
+| **Finish a goal in another app** | Another app checks your goal first. For example, a run or a study session. |
+
+<Screen
+  name="warning-config-tasks"
+  alt="The Pick a task list with 7 tasks."
+  marks={[{ x: 3, y: 24.6, w: 94, h: 62, label: 'Pick a task', note: 'Scroll down to see all the tasks.' }]}
+/>
+
+### Set up a code or an NFC tag
+
+When you select **Scan a code** or **Tap an NFC tag**, Curbox asks you to scan your code or tag one time. Curbox remembers it. After that, only this code or tag works.
+
+Curbox can also make a QR code for you. Save it or print it. You need it to get in.
+
+<Aside type="caution" title="Do not lose your code">
+Put the code or tag in a place where you can find it, but not too near.
 </Aside>
 
-## Choosing a Challenge Type
+### You lost your code or tag
 
-The **Warning Screen Configuration** screen has one main setting: the **Unlock Challenge** dropdown. There are three options.
+<Steps>
 
-![The Warning Screen Configuration screen showing the Unlock Challenge dropdown open with three options: Never Unlock, Require effort to unlock, and Wait to unlock](../assets/unlock_challenge_dropdown.png)
+1. Turn off the block. The warning screen shows.
 
-<Aside type="tip">
-**Require effort to unlock** is the recommended choice for most people. Adding a small task breaks the automatic habit loop and gives your brain a moment to make a real decision.
+2. Tap **I lost my unlock key**. Then tap **Start waiting**.
+
+3. Wait 5 minutes. Then tap **Proceed** to turn off the block without the code or tag.
+
+</Steps>
+
+This also works for **Ask a friend** and **Finish a goal in another app**. It works only to turn off a block. It does not open a blocked app.
+
+<Aside type="tip" title="Make the 5 minute wait harder to get around">
+Turn on [Tamper protection](../../reducers/tamper-protection/) and select a wait, such as **1 day**. Then the block does not turn off after the 5 minutes. It stays on until the wait ends.
 </Aside>
 
-<Tabs>
-  <TabItem label="Never Unlock">
-    **Never Unlock** turns the block into a total lockdown. The pause screen shows no way past it.
+## Choose how much time you get
 
-    Use this when you want to make an app completely off-limits with no exceptions — no loopholes, no "just this once."
-  </TabItem>
-  <TabItem label="Require Effort">
-    **Require effort to unlock** adds a task you must complete before the proceed button appears. There are three effort types to choose from:
+<Screen
+  name="warning-config-time"
+  alt="Settings for Your reason, How much time do you get, Time you get, and Wait before you can go in."
+  marks={[
+    { x: 3, y: 17, w: 94, h: 17.6, label: 'Your reason', note: 'Shows only for Say why you are opening it. Set the minimum letters.' },
+    { x: 3, y: 41, w: 94, h: 18.5, label: 'How much time do you get?' },
+    { x: 3, y: 63.2, w: 94, h: 10.5, label: 'Time you get', note: 'The app locks again when this time is up.' },
+    { x: 3, y: 75.6, w: 94, h: 11, label: 'Wait before you can go in', note: 'Seconds of waiting before you can tap Proceed.' },
+  ]}
+/>
 
-    - **QR or Barcode Scan** — you must scan a specific QR code you set up in advance. Putting the code on a shelf in another room makes it genuinely inconvenient.
-        <Aside type="tip"> Curbox doesn't necessarily require you to print a new qr/barcode code. You can simply take a product box with a qr, and configure curbox to work with it. Its highly recommended you disperse this qr code away from the usual place you scroll.</Aside>
-        <Aside type="tip"> You can set a QR code to unlock scrolling time. It can either grant a pre-set amount of time (like 10 minutes) or let you pick the time right when you scan it.</Aside>
-    - ** NFC **
-    - ** Adaptive Math **
-    - **Type a Sentence** — you must type a sentence exactly as written. The deliberate act of typing creates a natural pause.
-    - **State Your Intent** — you must type what you plan to do in the app. Your reason is saved so you can review it later.
+- **Give me a set amount of time**: you always get the same time. Type it in **Time you get**.
+- **Ask me each time**: you choose the time each time. Each extra minute is harder to add than the one before.
 
-  </TabItem>
-  <TabItem label="Wait to unlock">
-    **Requires no effort to unlock** makes you wait before the proceed button appears, but no task is required.
+<Flow label="Two task cards">
+  <Screen size="sm" frame="card" name="warning-card-reason" alt="A card that asks: What am I here for? It has a text box for the reason." caption="Say why you are opening it." />
+  <Screen size="sm" frame="card" name="warning-card-time" alt="A card that asks: How many minutes do you need? It shows 2 mins with minus and plus buttons." caption="Ask me each time. Touch and hold + to add time." />
+</Flow>
 
-    Two timing options are available:
+## Extra rules
 
-    - **Fixed time** — the wait is always the same number of seconds.
-    - **Dynamic time** — the wait changes each time, so you cannot predict how long it will be.
-  </TabItem>
-</Tabs>
+| Rule | What it does |
+| --- | --- |
+| **Limit how often I can unlock** | You can get in only a set number of times. For example, 3 times each hour. |
+| **Focus first** | You can get in only after you finish a set amount of focus time today. Select the focus group to count. |
 
-## The Delay Timer
+## More options
 
-Whatever challenge type you choose, you can add a countdown before the challenge even appears. During the countdown, your screen brightens and your phone vibrates — a physical reminder that you are about to make a choice.
+<Screen
+  name="warning-config-more"
+  alt="More options: Your own message, Vibrate and turn the screen to full brightness, and Show every time I open these apps."
+  marks={[
+    { x: 3, y: 49.6, w: 94, h: 16, label: 'Your own message', note: 'Put a comma between messages to add more than one.' },
+    { x: 3, y: 66.6, w: 94, h: 7.6, label: 'Vibrate and turn the screen to full brightness' },
+    { x: 3, y: 75.6, w: 94, h: 8, label: 'Show every time I open these apps' },
+  ]}
+/>
 
-<Aside type="tip">
-Even a 10 second delay is often enough. That brief pause interrupts autopilot and gives you the chance to ask whether you really want to open the app.
-</Aside>
+- **Your own message**: Curbox shows one of your messages each time. To show a comma in a message, type `\,`.
+- **Vibrate and turn the screen to full brightness**: makes the warning screen harder to ignore.
+- **Show every time I open these apps**: shows the warning screen each time you open the apps, also outside the active hours. When this is off, the warning screen shows only when the group blocks the app.
 
-# Advanced
+## Read your reasons later
 
-## Limit Unlock Frequency
-
-You can cap how many times you are allowed to proceed through a block within a given time window. Once you hit the cap, the proceed button disappears until the window resets.
-
-## Daily Focus Requirement
-
-You can connect a particular focus group with the warning config to replicate a behaviour like "focus for x hours a day to unlock entities"
-
-## Custom Message
-You can setup a message that appears when you open a blocked entity. Combining this together with delay timer, forces you to think before you mindlessly start scrolling.
-Examples of good custom messages:
-- Are you truly giving up your dreams to scroll 5 mins?
-- That 5 mins costs you 100 days in 5 years btw
+If you use **Say why you are opening it**, Curbox saves each reason. To read them, go to **Reducers > Reducer logs > Intent log**.

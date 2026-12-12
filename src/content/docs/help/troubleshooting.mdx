@@ -1,0 +1,109 @@
+---
+title: Problems and fixes
+description: Fixes for common problems. For example, a block that stopped working, or a permission that Android blocks.
+sidebar:
+  order: 1
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Find your problem below. Do the fixes in order. Most problems go away after the first or second fix.
+
+## A block stopped working
+
+<Steps>
+
+1. Open Curbox. If Curbox shows a warning about a permission, tap it and give the permission again.
+
+2. Open the Android **Settings** app. Go to **Accessibility**. Make sure that **Curbox App Blocker** is on.
+
+3. In Curbox, open **Reducers > Advanced > Keep Curbox running**. Fix each item with a warning. Then tap **Repair now**. Read [Keep Curbox running](../../reducers/keep-curbox-running/).
+
+4. Make sure that the group is on, and that it is in its active hours.
+
+5. Restart your phone.
+
+</Steps>
+
+<Aside type="note" title="Why this happens">
+Many phones stop apps in the background to save battery. When Android stops Curbox, the accessibility permission can turn off. Then Curbox cannot see the screen.
+</Aside>
+
+## Android blocks the accessibility permission
+
+Android shows **Restricted setting** for apps that do not come from an app store. Read [Android blocks a permission](../../getting-started/setup/#android-blocks-a-permission).
+
+If Shizuku runs on your phone, it can give the permission for you. Read [Use Shizuku for the permissions](../../getting-started/setup/#use-shizuku-for-the-permissions).
+
+## Shizuku stopped, or Curbox cannot use it
+
+Shizuku stops each time that your phone restarts. Open Shizuku and tap **Start**. For other problems, read [Set up Shizuku](../../settings/shizuku/#problems-and-fixes).
+
+## A website is not blocked
+
+- Make sure that your browser is one that Curbox can read. Read [Supported browsers](../../reducers/keyword-blocker/#supported-browsers).
+- Check what you typed. For example, `youtube.com` does not block `m.youtube.com`. Type `*.youtube.com` to block both.
+- To stop other browsers, turn on **Block unsupported browser** in the menu of **Apps and Websites**.
+
+## Reels or shorts are not blocked
+
+- Make sure that **Block Short Form Content** is on, and that the time is in its active hours.
+- Make sure that the app is not in **App Exceptions**.
+- Update Curbox. Apps change often, and new versions of Curbox fix this.
+
+## A UI Hider rule does nothing
+
+- Make sure that **Enable UI Hider** is on, and that the rule is on.
+- The app can have changed its screens after an update. Update Curbox to get fixed rules.
+
+## A banking app does not open
+
+Some banking apps do not open when an app from outside the Play Store has the accessibility permission. The Google Play version of Curbox works with these apps.
+
+<Steps>
+
+1. Save a backup. Read [Back up and move phones](../../settings/backup/).
+
+2. Uninstall Curbox.
+
+3. Install Curbox from [Google Play](https://play.google.com/store/apps/details?id=neth.iecal.curbox).
+
+4. Restore your backup during setup.
+
+</Steps>
+
+The Google Play version does not have some features, such as UI Hider.
+
+## My screen time looks wrong
+
+- Curbox counts time only when its accessibility permission is on. If Curbox was off, the numbers are too low. Curbox can ask to **Fill in missed screen time**.
+- Apps in **Select Ignored Apps** are not counted. Check this list in the menu of the **Usage** tab.
+- Make sure that **App Usage Tracking** is on in **Info**.
+
+## Curbox makes my phone slow
+
+- Open **Info** and turn on **Turn off art animations**.
+- Turn off UI Hider scripts that you do not use.
+
+## Grayscale flickers, or an app asks me to unlock again
+
+A short pop-up, such as a chat bubble, can make Curbox think that you left the app. Curbox learns these apps by itself. To add one now, open **Info** and tap **Choose ghost apps**.
+
+## I cannot turn off a block
+
+This is how tamper protection works. Read [Wait before looser rules](../../reducers/settings-change-delay/) and [Commitment Lock](../../reducers/commitment-lock/).
+
+If you are really stuck, use an [escape key](../../reducers/tamper-protection/#escape-key).
+
+## I lost my QR code, NFC tag or friend
+
+Turn off the block. On the warning screen, tap **I lost my unlock key**. Wait 5 minutes. Then you can turn off the block without it.
+
+<Aside type="tip" title="Make the 5 minute wait harder to get around">
+Turn on [Tamper protection](../../reducers/tamper-protection/) and select a wait, such as **1 day**. Then the block does not turn off after the 5 minutes. It stays on until the wait ends.
+</Aside>
+
+## Still need help?
+
+- Ask on [Discord](https://discord.com/invite/Vs9mwUtuCN) or [Telegram](https://t.me/curboxapp).
+- Report a problem on [GitHub](https://github.com/curbox-app/curbox-android/issues). Tell us your phone model, your Android version and your Curbox version. Find the Curbox version at the bottom of the **Info** tab.

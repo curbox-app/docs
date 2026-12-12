@@ -1,0 +1,16 @@
+---
+/**
+ * The page title, with the page's one sentence summary below it.
+ * The home page (template: splash) draws its own title, so this shows nothing there.
+ */
+const { title, description, template } = Astro.locals.starlightRoute.entry.data;
+---
+
+{
+  template !== 'splash' && (
+    <>
+      <h1 id="_top" class="page-title">{title}</h1>
+      {description && <p class="page-lede">{description}</p>}
+    </>
+  )
+}

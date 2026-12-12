@@ -1,0 +1,69 @@
+---
+title: Keep Curbox running
+description: Some phones stop Curbox in the background to save battery. These settings help Curbox keep its blocks working.
+sidebar:
+  order: 23
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+Some phones stop apps in the background to save battery. If Android stops Curbox, your blocks stop too. **Keep Curbox running** helps Curbox stay on, and restarts its blockers if they stop.
+
+No setting can make sure that Curbox always runs. But these settings help a lot, mostly on Xiaomi, Samsung, Huawei, OnePlus and Oppo phones.
+
+<Where path="Reducers > Advanced > Keep Curbox running" />
+
+## Turn on protection
+
+<Steps>
+
+1. Tap **Reducers**. Scroll down and tap **Advanced**. Then tap **Keep Curbox running**.
+
+2. Turn on **Protection**.
+
+3. Under **What is working now**, look for a warning sign. Tap the button next to each warning.
+
+4. Tap **Repair now** to restart the Curbox blockers.
+
+</Steps>
+
+<Screen
+  name="keep-running"
+  alt="The Keep Curbox running screen. Protection is on. Battery freedom and Auto repair have warnings."
+  marks={[
+    { x: 3, y: 22.6, w: 94, h: 8.6, label: 'Protection', note: 'Turns on all the layers below.' },
+    { x: 3, y: 39, w: 94, h: 7.6, label: 'Curbox blockers', note: 'A check mark means that they are running.' },
+    { x: 3, y: 48.6, w: 94, h: 8.4, label: 'Battery freedom', note: 'Tap Fix to let Curbox run in the background.' },
+    { x: 3, y: 59.2, w: 94, h: 8.6, label: 'Auto repair', note: 'Tap Set up to use Shizuku. Then Curbox can restart itself.' },
+    { x: 3, y: 70.8, w: 94, h: 5.6, label: 'Repair now' },
+  ]}
+/>
+
+| Item | What it means |
+| --- | --- |
+| **Curbox blockers** | Shows if the blockers are running. |
+| **Battery freedom** | Lets Curbox run in the background without battery limits. Tap **Fix**. Then select **Allow**. |
+| **Auto start** | Some phones need a separate setting so that Curbox can start by itself. Tap **Open**. Then allow auto start for Curbox. |
+| **Auto repair** | With [Shizuku](../../settings/shizuku/), Curbox can restart its blockers by itself. Tap **Set up**. |
+
+If the blockers stop, Curbox sends a notification: **Curbox blockers stopped**. Tap it to turn them on again.
+
+## More help for your phone
+
+Each phone brand has its own battery settings. The website [dontkillmyapp.com](https://dontkillmyapp.com/) shows the steps for each brand.
+
+## Device owner
+
+Under **Advanced**, you can make Curbox a **device owner**. This is the strongest option. Curbox stays on even after a force stop, and you cannot uninstall it.
+
+<Aside type="danger">
+**Make Curbox a device owner** works only on a phone with no accounts. It is hard to undo. Use it only if you are sure. For most people, [Commitment Lock](../commitment-lock/) is a better choice.
+</Aside>
+
+To undo it, tap **Turn off device admin**.
+
+<Aside type="note">
+The Google Play version has fewer options on this screen, because of Google Play rules.
+</Aside>

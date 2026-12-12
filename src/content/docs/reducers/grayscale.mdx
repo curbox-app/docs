@@ -1,88 +1,89 @@
 ---
-title: Grayscale Filter
-description: Remove screen colors while selected apps are open
+title: Grayscale
+description: Make your screen gray in the apps that you pick, or at set times. Gray apps are less fun to use.
 sidebar:
-  order: 9
+  order: 13
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-**Grayscale Filter** removes screen colors while a selected app is open. Curbox restores the colors when you leave the app.
+Bright colors make apps more fun. **Grayscale Filter** takes the colors away. It does not block anything, but you will want to use the apps less.
+
+<Where path="Reducers > Grayscale Filter" />
+
+## Make a grayscale group
+
+<Steps>
+
+1. Tap **Reducers**. Then tap **Grayscale Filter**.
+
+2. Tap **+** at the bottom right.
+
+3. Tap **Name** and type a name.
+
+4. Tap **Select Apps**. Select the apps to make gray. Then tap **Save**.
+
+5. Optional: tap **Configure Schedule** to make the apps gray only at set times.
+
+6. Tap **Done**.
+
+</Steps>
+
+<Screen
+  name="grayscale-create"
+  alt="The Create Grayscale Group screen."
+  marks={[
+    { x: 4, y: 15.2, w: 92, h: 6, label: 'Name' },
+    { x: 4, y: 24.4, w: 92, h: 12.6, label: 'Gray everywhere except selected apps', note: 'Make every app gray, except the apps that you pick.' },
+    { x: 4, y: 43.6, w: 92, h: 5.8, label: 'Select Apps' },
+    { x: 4, y: 52.6, w: 92, h: 5.8, label: 'Configure Schedule' },
+    { x: 61, y: 86.8, w: 30, h: 6.3, label: 'Done' },
+  ]}
+/>
+
+## Make everything gray except some apps
+
+Turn on **Gray everywhere except selected apps**. Then select the apps that stay in color. For example, keep Maps in color and make everything else gray.
+
+## Get true black and white
+
+By default, Curbox makes apps gray with a gray layer on top. The colors fade, but they do not go away fully. For true black and white, set up one of these. You only have to do it one time.
+
+<Screen
+  name="grayscale"
+  alt="The Grayscale Filter Setup screen. A card says: Want full grayscale? (optional)"
+  marks={[
+    { x: 3, y: 14, w: 94, h: 33.4, label: 'Want full grayscale?' },
+    { x: 66.5, y: 35.2, w: 30, h: 4.6, label: 'Open settings' },
+    { x: 79, y: 44.6, w: 16, h: 3.4, label: 'Use Shizuku' },
+    { x: 3, y: 51.4, w: 94, h: 7.6, label: 'Your group', note: 'Turn it on or off. Tap it to change it.' },
+  ]}
+/>
+
+### Without extra apps
+
+<Steps>
+
+1. Tap **Open settings**. Android opens the **Accessibility** settings.
+
+2. Tap **Color correction**.
+
+3. Select **Grayscale**.
+
+4. Turn on the **Color correction shortcut**.
+
+5. Make sure that **Color correction** is the only feature on that shortcut.
+
+</Steps>
+
+The names of these settings can be a little different on your phone.
+
+### With Shizuku
+
+If you use Shizuku, tap **Use Shizuku**. Then tap **Allow all the time**. To set up Shizuku, read [Set up Shizuku](../../settings/shizuku/). After that, grayscale works by itself, also after you restart your phone.
 
 <Aside type="note">
-Grayscale Filter requires the `android.permission.WRITE_SECURE_SETTINGS` permission. You can give this permission with Shizuku or ADB.
+On the Google Play version, Curbox uses Shizuku each time it turns grayscale on or off.
 </Aside>
-
-## Give the permission with Shizuku
-
-Shizuku lets Curbox request the necessary permission without a computer. You usually complete this setup one time.
-
-![The Grayscale Filter screen with a Shizuku Permission Required card](../assets/grayscale-setup-screen.png)
-*The permission card stays visible until Curbox has the required permission.*
-
-<Steps>
-1. **Install Shizuku**
-   Install Shizuku from its [official website](https://shizuku.rikka.app/).
-
-2. **Start Shizuku**
-   Open Shizuku, and complete its setup procedure. Android 11 and later can use wireless debugging.
-
-3. **Open Grayscale Filter**
-   In Curbox, tap **Reducers**. Then, tap **Grayscale Filter**.
-
-4. **Give the permission**
-   Tap **Grant Permission**. Approve the Shizuku request.
-</Steps>
-
-## Give the permission with ADB
-
-Use this procedure if you do not use Shizuku. ADB is part of the Android SDK Platform Tools.
-
-<Steps>
-1. **Install the platform tools**
-   Download [SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools) to your computer.
-
-2. **Turn on Developer options**
-   Open Android **Settings**. Open **About phone**, and tap **Build number** seven times.
-
-3. **Turn on USB debugging**
-   Open **Developer options**. Turn on **USB debugging**.
-
-4. **Connect the device**
-   Connect the device to the computer with a USB cable. Approve the debugging request on the device.
-
-5. **Check the connection**
-   Run this command from the platform-tools directory:
-
-   ```bash
-   adb devices
-   ```
-
-   Make sure that the device status is `device`.
-
-6. **Give the permission**
-   Run this command:
-
-   ```bash
-   adb shell pm grant neth.iecal.curbox android.permission.WRITE_SECURE_SETTINGS
-   ```
-
-7. **Check Curbox**
-   Open **Reducers**, and then open **Grayscale Filter**. The permission card must not appear.
-</Steps>
-
-## Create a Grayscale Filter group
-
-<Steps>
-1. **Create a group**
-   Tap the **+** button on the **Grayscale Filter** screen.
-
-2. **Enter a group name**
-   Enter a short name.
-
-3. **Select apps**
-   Select the apps that Curbox must show in grayscale.
-
-4. **Save the group**
-   Tap **Done**. Curbox activates the filter for the selected apps.
-</Steps>

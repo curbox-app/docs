@@ -2,7 +2,7 @@
 
 The documentation site for [Curbox](https://github.com/nethical6/curbox), a free and open-source (FOSS) Android app for reducing screentime and building healthier digital habits.
 
-Built with **Astro + Starlight**, **Tailwind CSS**, and **MDX**. Designed with a minimalist, calming aesthetic that mirrors the app's philosophy.
+Built with **Astro + Starlight** and **MDX**. The look follows the Curbox app and curbox.app: a black page, warm off-white text, one mint accent and dot patterns. All pages are written in ASD-STE100 Simplified Technical English, so that every reader can follow them.
 
 This is the documentation subsite only. It is published to **GitHub Pages** and served at **[curbox.app/docs](https://curbox.app/docs)**. The marketing landing page lives in the main site repo (`curbox-app.github.io`, which holds the `curbox.app` custom domain); this repo is a separate project repo named `docs`, which GitHub Pages automatically serves under the `/docs` path.
 
@@ -26,25 +26,34 @@ This is the documentation subsite only. It is published to **GitHub Pages** and 
 ```
 docs/
 ├── public/
-│   └── favicon.svg
+│   └── favicon.svg             # The Curbox mark on mint
 ├── src/
-│   ├── assets/                 # Logo SVGs
+│   ├── assets/
+│   │   ├── curbox-logo-*.svg   # The Curbox mark for the header
+│   │   └── screens/            # App screenshots (PNG, 720 px wide)
+│   ├── components/
+│   │   ├── Screen.astro        # Phone frame with numbered labels
+│   │   ├── Flow.astro          # Screens in a row
+│   │   ├── Where.astro         # The taps to a feature
+│   │   └── overrides/          # Starlight PageTitle and SiteTitle
 │   ├── content/
 │   │   ├── config.ts           # Content collection schema (docs only)
 │   │   └── docs/               # Starlight content (MDX)
-│   │       ├── assets/         # Screenshots used in the docs
 │   │       ├── getting-started/
-│   │       ├── focus/
 │   │       ├── reducers/
 │   │       ├── unlock-challenges/
-│   │       └── usage/
+│   │       ├── focus/
+│   │       ├── usage/
+│   │       ├── settings/
+│   │       └── help/
 │   ├── pages/
-│   │   └── index.astro         # Redirects /docs/ into the first doc page
+│   │   └── index.astro         # The home page
 │   ├── styles/
-│   │   └── custom.css          # Starlight theme overrides
+│   │   └── custom.css          # The theme
 │   └── utils/
 │       └── base-url.ts
 ├── astro.config.mjs            # `base: '/docs'`, sidebar, SEO/JSON-LD
+├── DOCS_WRITING_GUIDE.md       # How to write a page
 ├── tailwind.config.cjs
 └── tsconfig.json
 ```
@@ -79,14 +88,28 @@ The `/docs` path comes from the `base: '/docs'` setting in `astro.config.mjs` co
 
 ## 🎨 Design System
 
+The docs use the same look as the Curbox app and [curbox.app](https://curbox.app). All values are in `src/styles/custom.css`.
+
 **Palette**
-- Background: `#F9F9F9` (soft off-white)
-- Accent: `#8A9A5B` (Sage Green)
-- Text: `#333333` (deep charcoal)
+
+| Token | Dark (main) | Light |
+| --- | --- | --- |
+| Page | `#000000` | `#F5F5F3` |
+| Text | `#F5F5F3` | `#0D100F` |
+| Muted text | `#8A8A87` | `#5F6461` |
+| Accent (mint) | `#86D7C4` | `#11705F` |
+| Raised surface | `#121615` | `#ECEDE8` |
+| Hairline | `rgba(245,245,243,.11)` | `rgba(13,16,15,.1)` |
 
 **Typography**
-- Body: Inter (sans-serif)
-- Headings: Merriweather (serif)
+- Titles: Bricolage Grotesque, 700 and 800, tight letter spacing
+- Body: Inter, 17 px, line height 1.7
+- Code: Space Mono
+
+**Patterns**
+- Dots, like the dot art in the app: the home page year grid, dotted step lines, the mint dot on the current sidebar item.
+- Screenshots in a phone frame, with numbered mint labels (`<Screen>`).
+- Sentence case everywhere. No all-caps labels.
 
 ---
 

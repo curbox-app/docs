@@ -1,0 +1,58 @@
+---
+title: Curbox API
+description: Let other apps on your phone start focus mode, turn blocks on or off, and read your stats. You decide which apps get in.
+sidebar:
+  order: 30
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+The **Curbox API** lets other apps on your phone work with Curbox. For example, a study app can start a focus session, or a fitness app can be a task on your warning screen.
+
+An app can use the API only if you approve it.
+
+<Where path="Reducers > Advanced > Curbox API" />
+
+## Turn on the API
+
+<Steps>
+
+1. Tap **Reducers**. Scroll down and tap **Advanced**. Then tap **Curbox API**.
+
+2. Turn on **Allow other apps**.
+
+</Steps>
+
+When an app asks for access, Curbox shows the name of the app and asks you. Tap allow to approve it. The app then shows under **Connected apps**.
+
+<Screen
+  name="curbox-api"
+  alt="The Curbox API screen. Allow other apps is off. No apps are connected."
+  marks={[
+    { x: 4, y: 17.6, w: 92, h: 10, label: 'Allow other apps', note: 'When this is off, no app can control Curbox. Also apps that you allowed before.' },
+    { x: 4, y: 32.8, w: 92, h: 10, label: 'Connected apps', note: 'The apps that you approved.' },
+  ]}
+/>
+
+To remove an app, remove it from **Connected apps**. Its access ends at once.
+
+## What an approved app can do
+
+- See your focus groups and block groups.
+- Start or stop a focus session, or a Pomodoro cycle.
+- Turn your app, website and grayscale groups on or off.
+- Turn on or off the reel blocker, the reel counter, UI Hider and Do Not Disturb.
+- Read your screen time, your short video count and your daily usage.
+- Add its own task to the warning screen. This is the **Finish a goal in another app** task.
+
+An app cannot change the apps, schedules or limits of a block group. It cannot change tamper protection or the commitment lock.
+
+<Aside type="caution">
+An approved app can turn your blocks off. Approve only apps that you trust.
+</Aside>
+
+## For developers
+
+The API is a local Android service. It does not use the internet. Read the full guide and the example app in the [Curbox repository](https://github.com/curbox-app/curbox-android/blob/main/CURBOX_API.md).

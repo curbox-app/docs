@@ -1,0 +1,51 @@
+---
+title: Scheduled notifications
+description: Get your notifications together at set times, instead of all day long.
+sidebar:
+  order: 15
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+Notifications pull you back to your phone all day. With **Scheduled Notifications**, Curbox holds your notifications when they come in. Then it gives them back together at the times that you pick. For example, at 9 AM, 1 PM and 6 PM.
+
+<Where path="Reducers > Scheduled Notifications" />
+
+## Turn on scheduled notifications
+
+<Steps>
+
+1. Tap **Reducers**. Then tap **Scheduled Notifications**.
+
+2. Turn on **Enable Scheduled Notifications**.
+
+3. If Android asks, give Curbox **Notification access**. Tap **Curbox** in the list. Then turn on the switch.
+
+4. Under **DELIVERY TIMES**, tap **Add a time** to add a time. Tap **X** next to a time to remove it.
+
+5. Optional: under **APPS THAT CAN ALWAYS NOTIFY**, tap **Select Apps**. Select the apps that can always send notifications. For example, your bank app.
+
+</Steps>
+
+<Screen
+  name="scheduled-notifications"
+  alt="The Scheduled Notifications screen with 3 delivery times: 9:00 AM, 1:00 PM and 6:00 PM."
+  marks={[
+    { x: 4, y: 26.2, w: 92, h: 4.6, label: 'Enable Scheduled Notifications' },
+    { x: 4, y: 37.2, w: 88, h: 4.4, label: 'Delivery times' },
+    { x: 4, y: 42.8, w: 26, h: 4.6, label: 'Add a time' },
+    { x: 4, y: 53.8, w: 92, h: 5.8, label: 'Apps that can always notify' },
+  ]}
+/>
+
+## What still comes through
+
+- Calls, alarms and notifications that stay on, such as music or maps, always come through.
+- A notification can make a short sound before Curbox holds it.
+- If you turn off scheduled notifications, the held notifications come back at the next delivery time.
+
+<Aside type="note" title="Your notifications stay private">
+Curbox does not save what your notifications say. It does not send them anywhere.
+</Aside>

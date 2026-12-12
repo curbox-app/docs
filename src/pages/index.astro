@@ -2,178 +2,567 @@
 import { base } from '../utils/base-url';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
-const sections = [
+// Turns "reducers/app-pause#block-apps-at-set-times" into a full link.
+const link = (slug: string) => {
+  const [path, hash] = slug.split('#');
+  return `${base}${path}/${hash ? `#${hash}` : ''}`;
+};
+
+// 4 hours a day is 1,460 hours a year, which is a little more than 8 full weeks.
+const WEEKS = 52;
+const LIT = 8;
+
+const startSteps = [
   {
-    label: 'Getting Started',
+    title: 'Install Curbox',
+    text: 'Get the app from Google Play, F-Droid or GitHub. It is free.',
+    slug: 'getting-started/install',
+  },
+  {
+    title: 'Set up Curbox',
+    text: 'Give Curbox 3 permissions. This takes about 2 minutes.',
+    slug: 'getting-started/setup',
+  },
+  {
+    title: 'Make your first block',
+    text: 'Put a daily time limit on one app that takes too much of your time.',
+    slug: 'getting-started/first-block',
+  },
+];
+
+const tasks = [
+  { want: 'Block an app after 30 minutes each day', page: 'Block apps', slug: 'reducers/app-pause' },
+  { want: 'Block apps at night, so I can sleep', page: 'Block apps', slug: 'reducers/app-pause#block-apps-at-set-times' },
+  { want: 'Stop reels and shorts, but keep the app', page: 'Block reels and shorts', slug: 'reducers/short-form-video' },
+  { want: 'Block a website or a part of a website', page: 'Block websites', slug: 'reducers/keyword-blocker' },
+  { want: 'Work for 25 minutes with no distractions', page: 'Focus mode', slug: 'focus/focus-mode' },
+  { want: 'Make it harder to open a blocked app', page: 'The warning screen', slug: 'unlock-challenges/overview' },
+  { want: 'Make my screen black and white', page: 'Grayscale', slug: 'reducers/grayscale' },
+  { want: 'Stop myself from undoing my rules', page: 'Tamper protection', slug: 'reducers/tamper-protection' },
+  { want: 'See where my time goes', page: 'Usage stats', slug: 'usage/usage-stats' },
+  { want: 'Fix a block that stopped working', page: 'Problems and fixes', slug: 'help/troubleshooting' },
+];
+
+const tabs = [
+  {
+    name: 'Usage',
+    icon: 'M5 20V10h3v10H5Zm5.5 0V4h3v16h-3ZM16 20v-7h3v7h-3Z',
     items: [
-      { label: 'What Is Curbox', slug: 'getting-started/what-is-curbox' },
-      { label: 'Set Up Curbox', slug: 'getting-started/setup' },
+      { label: 'Usage stats', slug: 'usage/usage-stats' },
+      { label: 'Advanced analytics', slug: 'usage/advanced-analytics' },
+      { label: 'Smart groups', slug: 'getting-started/first-block#let-curbox-suggest-a-block' },
     ],
   },
   {
-    label: 'Focus',
+    name: 'Focus',
+    icon: 'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Zm0-2a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm-1-12h2v5.2l3.4 2-1 1.7L11 13.4V7Z',
     items: [
-      { label: 'Focus Mode', slug: 'focus/focus-mode' },
+      { label: 'Focus mode', slug: 'focus/focus-mode' },
+      { label: 'Beats, timelapse and cards', slug: 'focus/focus-extras' },
+      { label: 'Focus stats and NFC tags', slug: 'focus/focus-stats' },
     ],
   },
   {
-    label: 'Reducers',
+    name: 'Reducers',
+    icon: 'M12 2 4 5v6.1c0 5 3.4 9.7 8 10.9 4.6-1.2 8-5.9 8-10.9V5l-8-3Zm0 2.2 6 2.2v4.7c0 3.9-2.5 7.6-6 8.8V4.2Z',
     items: [
-      { label: 'Overview', slug: 'reducers/overview' },
-      { label: 'App Pause', slug: 'reducers/app-pause' },
-      { label: 'Short-Form Video Content', slug: 'reducers/short-form-video' },
-      { label: 'Keywords and Websites', slug: 'reducers/keyword-blocker' },
-      { label: 'Hide UI Elements', slug: 'reducers/hide-ui-elements' },
-      { label: 'Auto DND', slug: 'reducers/auto-dnd' },
-      { label: 'Mindful Messages', slug: 'reducers/mindful-messages' },
-      { label: 'Short-Form Video Counter', slug: 'reducers/video-counter' },
-      { label: 'Grayscale Filter', slug: 'reducers/grayscale' },
-      { label: 'Settings Change Delay', slug: 'reducers/settings-change-delay' },
-      { label: 'Tamper Protection', slug: 'reducers/tamper-protection' },
+      { label: 'Block apps', slug: 'reducers/app-pause' },
+      { label: 'Block reels and shorts', slug: 'reducers/short-form-video' },
+      { label: 'Gentle nudges', slug: 'reducers/nudges' },
+      { label: 'Tamper protection', slug: 'reducers/tamper-protection' },
+      { label: 'All blocking tools', slug: 'reducers/overview' },
     ],
   },
   {
-    label: 'Unlock Challenges',
+    name: 'Info',
+    icon: 'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20Zm-1-11v6h2v-6h-2Zm0-4v2h2V7h-2Z',
     items: [
-      { label: 'Overview', slug: 'unlock-challenges/overview' },
-    ],
-  },
-  {
-    label: 'Usage',
-    items: [
-      { label: 'Usage Stats', slug: 'usage/usage-stats' },
+      { label: 'Settings', slug: 'settings/settings' },
+      { label: 'Back up and move phones', slug: 'settings/backup' },
+      { label: 'Problems and fixes', slug: 'help/troubleshooting' },
     ],
   },
 ];
 ---
 
-<StarlightPage frontmatter={{ title: 'Welcome to Curbox Docs', description: 'Everything you need to get the most out of Curbox.' }}>
-  <div class="home-hero">
-    <p class="version-badge">Documentation for Curbox v4</p>
-    <h1>Take back your time. ♥</h1>
-    <p class="tagline">
-      Curbox is a free, open-source Android app that helps you spend less time on your phone
-      on your own terms. No cloud, no tracking, no subscriptions. Just quiet tools that stay out
-      of your way until you need them.
-    </p>
-    <a class="cta-button" href={`${base}getting-started/what-is-curbox/`}>Get started →</a>
-  </div>
-
-  <div class="doc-grid">
-    {sections.map((section) => (
-      <div class="doc-section">
-        <h2>{section.label}</h2>
-        <ul>
-          {section.items.map((item) => (
-            <li>
-              <a href={`${base}${item.slug}/`}>{item.label}</a>
-            </li>
-          ))}
-        </ul>
+<StarlightPage
+  frontmatter={{
+    title: 'Curbox docs',
+    description:
+      'Simple guides for Curbox, the free and open source app blocker and screen time app for Android.',
+    template: 'splash',
+  }}
+>
+  <div class="not-content home">
+    <section class="hero" aria-labelledby="home-title">
+      <div class="hero__text">
+        <h1 id="home-title">Take your time back.</h1>
+        <p class="hero__lede">
+          Simple guides for every part of Curbox. Each guide tells you where to tap, and shows
+          pictures from the app.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--main" href={link('getting-started/setup')}>Set up Curbox</a>
+          <a class="btn" href={link('getting-started/what-is-curbox')}>What is Curbox?</a>
+        </div>
       </div>
-    ))}
+
+      <figure class="year">
+        <div class="year__grid" role="img" aria-label="52 squares, one for each week of a year. 8 squares are green.">
+          {
+            Array.from({ length: WEEKS }, (_, i) => (
+              <span class:list={['week', { 'week--lit': i < LIT }]} style={`--i:${i}`} />
+            ))
+          }
+        </div>
+        <figcaption>
+          Each square is one week of your year. If you use your phone 4 hours a day, that is about
+          8 full weeks. Those are the green squares.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="block" aria-labelledby="start-title">
+      <h2 id="start-title">New to Curbox? Start here</h2>
+      <ol class="start">
+        {
+          startSteps.map((step, i) => (
+            <li>
+              <a href={link(step.slug)}>
+                <span class="start__num">{i + 1}</span>
+                <span class="start__title">{step.title}</span>
+                <span class="start__text">{step.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="want-title">
+      <h2 id="want-title">I want to…</h2>
+      <ul class="wants">
+        {
+          tasks.map((task) => (
+            <li>
+              <a href={link(task.slug)}>
+                <span class="wants__want">{task.want}</span>
+                <span class="wants__page">{task.page}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="tabs-title">
+      <h2 id="tabs-title">Find a feature by its tab in the app</h2>
+      <p class="block__intro">
+        Curbox has 4 tabs at the bottom of the screen. These lists show what is in each tab.
+      </p>
+      <div class="tabs">
+        {
+          tabs.map((tab) => (
+            <div class="tab">
+              <h3>
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path d={tab.icon} fill="currentColor" />
+                </svg>
+                {tab.name}
+              </h3>
+              <ul>
+                {tab.items.map((item) => (
+                  <li>
+                    <a href={link(item.slug)}>{item.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="help" aria-labelledby="help-title">
+      <h2 id="help-title">Still need help?</h2>
+      <p>
+        Read <a href={link('help/troubleshooting')}>Problems and fixes</a>. If that does not help,
+        ask the Curbox community. People there use Curbox every day.
+      </p>
+      <ul class="help__links">
+        <li><a href="https://discord.com/invite/Vs9mwUtuCN">Discord</a></li>
+        <li><a href="https://t.me/curboxapp">Telegram</a></li>
+        <li><a href="https://github.com/curbox-app/curbox-android/issues">Report a problem on GitHub</a></li>
+      </ul>
+    </section>
   </div>
 </StarlightPage>
 
+<style is:global>
+  /* The home page is wider than a normal guide page. */
+  :root {
+    --sl-content-width: 70rem;
+  }
+
+  /* The home page draws its own title, so the empty title panel is hidden. */
+  main > .content-panel:first-child {
+    display: none;
+  }
+
+  main > .content-panel + .content-panel {
+    border-top: 0;
+  }
+
+  /* Lets the dots in the year fade from gray to mint. */
+  @property --dot {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: transparent;
+  }
+</style>
+
 <style>
-  .home-hero {
-    text-align: center;
-    padding: 3rem 1rem 2.5rem;
-    max-width: 680px;
-    margin: 0 auto;
+  .home {
+    --gap: clamp(3.5rem, 6vw, 6rem);
+    padding-bottom: 4rem;
   }
 
-  .version-badge {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--sl-color-accent-high);
-    background: var(--sl-color-accent-low);
-    border: 1px solid var(--sl-color-accent);
+  /* ── Hero ── */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding: clamp(2rem, 6vw, 5rem) 0 var(--gap);
+    border-bottom: 1px solid var(--cb-line);
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: var(--cb-display);
+    font-size: clamp(3rem, 1.6rem + 5.2vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--sl-color-white);
+    text-wrap: balance;
+  }
+
+  .hero__lede {
+    max-width: 30rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    color: var(--sl-color-gray-3);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.4rem;
     border-radius: 999px;
-    padding: 0.2rem 0.85rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .home-hero h1 {
-    font-size: 2.4rem;
-    font-weight: 700;
-    line-height: 1.2;
-    margin: 0 0 1rem;
-    color: var(--sl-color-text);
-  }
-
-  .tagline {
-    font-size: 1.05rem;
-    color: var(--sl-color-gray-2);
-    line-height: 1.7;
-    margin-bottom: 0.75rem;
-  }
-
-  .cta-button,
-  .cta-button:visited {
-    display: inline-block;
-    margin-top: 1.5rem;
-    padding: 0.6rem 1.5rem;
-    background: var(--sl-color-accent);
-    color: #fff !important;
-    border-radius: 6px;
+    border: 1px solid var(--cb-line-strong);
+    color: var(--sl-color-white);
     font-weight: 600;
     text-decoration: none;
-    transition: background 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
   }
 
-  .cta-button:hover {
-    background: var(--sl-color-accent-high);
-    color: #fff !important;
+  .btn:hover {
+    border-color: var(--sl-color-white);
   }
 
-  .doc-grid {
+  .btn--main {
+    background: var(--cb-mint);
+    border-color: var(--cb-mint);
+    color: var(--sl-color-text-invert);
+  }
+
+  .btn--main:hover {
+    background: var(--sl-color-white);
+    border-color: var(--sl-color-white);
+    color: var(--sl-color-bg);
+  }
+
+  /* The year: 52 weeks drawn with dots, like the art in the app. */
+  .year {
+    margin: 0;
+  }
+
+  .year__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.5rem;
-    max-width: 900px;
-    margin: 2rem auto 0;
-    padding: 0 1rem;
+    grid-template-columns: repeat(13, 1fr);
+    gap: clamp(0.3rem, 0.8vw, 0.55rem);
   }
 
-  .doc-section {
-    background: var(--sl-color-bg-sidebar);
-    border: 1px solid var(--sl-color-hairline);
-    border-radius: 10px;
-    padding: 1.25rem 1.5rem;
+  .week {
+    --dot: var(--cb-dot);
+    aspect-ratio: 1;
+    background-image: radial-gradient(circle, var(--dot) 34%, transparent 40%);
+    background-size: 20% 20%;
   }
 
-  .doc-section h2 {
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--sl-color-accent-high);
-    margin: 0 0 0.75rem;
-    border: none;
-    padding: 0;
+  .week--lit {
+    --dot: var(--cb-mint);
+    animation: light-up 0.5s ease-out both;
+    animation-delay: calc(0.35s + var(--i) * 0.12s);
   }
 
-  .doc-section ul {
-    list-style: none;
+  @keyframes light-up {
+    from {
+      --dot: var(--cb-dot);
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .year figcaption {
+    max-width: 30rem;
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--sl-color-gray-3);
+  }
+
+  /* ── Sections ── */
+
+  .block {
+    padding-top: var(--gap);
+  }
+
+  .block h2,
+  .help h2 {
+    margin: 0 0 1.5rem;
+    font-family: var(--cb-display);
+    font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    color: var(--sl-color-white);
+  }
+
+  .block__intro {
+    max-width: 36rem;
+    margin: -0.75rem 0 2rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  /* Start here: a real sequence, so it has numbers. */
+  .start {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
+    list-style: none;
+  }
+
+  .start li {
+    margin: 0;
+  }
+
+  .start a {
+    display: grid;
     gap: 0.4rem;
-  }
-
-  .doc-section a {
-    font-size: 0.95rem;
-    color: var(--sl-color-text);
+    height: 100%;
+    padding: 1.5rem;
+    border: 1px solid var(--cb-line);
+    border-radius: 1.25rem;
+    color: inherit;
     text-decoration: none;
-    transition: color 0.12s ease;
+    transition: border-color 0.15s ease;
   }
 
-  .doc-section a:hover {
-    color: var(--sl-color-accent);
+  .start a:hover {
+    border-color: var(--cb-mint);
+  }
+
+  .start__num {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0.75rem;
+    border-radius: 0.7rem;
+    box-shadow: inset 0 0 0 1.5px var(--cb-mint);
+    color: var(--cb-mint);
+    font-family: var(--cb-display);
+    font-weight: 800;
+  }
+
+  .start__title {
+    font-family: var(--cb-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+  }
+
+  .start__text {
+    color: var(--sl-color-gray-3);
+    line-height: 1.5;
+  }
+
+  /* I want to: a plain list of tasks, two columns on wide screens. */
+  .wants {
+    columns: 2 22rem;
+    column-gap: 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .wants li {
+    break-inside: avoid;
+    margin: 0;
+    border-top: 1px solid var(--cb-line);
+  }
+
+  .wants a {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 1rem 0;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+
+  .wants__want {
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .wants__page {
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-3);
+    transition: color 0.15s ease;
+  }
+
+  .wants a:hover .wants__want {
+    text-decoration: underline;
+    text-decoration-color: var(--cb-mint);
+    text-underline-offset: 0.25em;
+  }
+
+  .wants a:hover .wants__page {
+    color: var(--cb-mint);
+  }
+
+  /* Tabs: one column for each tab in the app's bottom bar. */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .tab {
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--sl-color-white);
+  }
+
+  .tab h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+    font-family: var(--cb-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--sl-color-white);
+  }
+
+  .tab h3 svg {
+    color: var(--cb-mint);
+  }
+
+  .tab ul {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tab li {
+    margin: 0;
+  }
+
+  .tab a {
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+
+  .tab a:hover {
+    color: var(--cb-mint);
+  }
+
+  /* Help */
+  .help {
+    margin-top: var(--gap);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px dashed var(--cb-line-strong);
+    border-radius: 1.5rem;
+  }
+
+  .help p {
+    max-width: 38rem;
+    margin: 0;
+    color: var(--sl-color-gray-2);
+  }
+
+  .help p a,
+  .help__links a {
+    color: var(--cb-mint);
+    text-underline-offset: 0.22em;
+  }
+
+  .help__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+  }
+
+  .help__links li {
+    margin: 0;
+  }
+
+  @media (max-width: 60rem) {
+    .tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 50rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .start {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .tabs {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

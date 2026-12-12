@@ -1,0 +1,72 @@
+---
+title: Focus stats and NFC tags
+description: See how much you focused each day. Write an NFC tag that starts focus mode when you tap it.
+sidebar:
+  order: 3
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+## Focus stats
+
+Focus stats shows your focus time, your sessions and your streak. A streak is the number of days in a row that you focused.
+
+<Where path="Focus > the chart icon at the bottom left" />
+
+<Screen
+  name="focus-stats"
+  alt="The Focus Stats screen. It shows 4 hr 20 min focused today and a 12 day streak."
+  marks={[
+    { x: 4, y: 10.6, w: 30, h: 4.2, label: 'All Groups', note: 'Select one focus group to see only its stats.' },
+    { x: 36.5, y: 10.6, w: 60.5, h: 4.2, label: 'Time range', note: '7 days, 30 days or All Time.' },
+    { x: 4, y: 18.6, w: 92, h: 12.8, label: 'Focused today and your streak' },
+    { x: 4, y: 33, w: 92, h: 13.5, label: 'Chart', note: 'Your focus time for each day.' },
+    { x: 4, y: 57, w: 92, h: 24.5, label: 'Overview', note: 'Total time, sessions, completed sessions and more.' },
+    { x: 89, y: 4.2, w: 9, h: 3.8, label: 'Saved cards' },
+  ]}
+/>
+
+Scroll down to see more:
+
+- **When you focus**: the times of day when you focus the most.
+- **Pomodoro**: your Pomodoro rounds. Each Pomodoro counts as one session. Breaks do not count as focus time.
+- **Groups**: your focus time for each focus group.
+- **Recent sessions**: each session, and if you finished it or ended it early.
+
+## Start focus with an NFC tag
+
+An NFC tag is a small sticker with a chip. You can write a tag that starts focus mode when you hold your phone near it. For example, put a tag on your desk. Tap it when you sit down to work.
+
+You need a phone with NFC and a writable NFC tag. NFC tags are cheap and easy to buy online.
+
+<Steps>
+
+1. Turn on NFC in the Android settings.
+
+2. Tap **Focus**. Then tap the NFC icon at the top right. The **Write Focus NFC Tag** panel opens.
+
+3. Under **Focus group**, select a group.
+
+4. Under **When tapped**, select one option:
+
+   - **Start focus**: the tag starts a session.
+   - **Stop focus**: the tag ends a session.
+   - **Toggle focus**: the tag starts a session. If a session is on, the tag ends it.
+
+5. Type the **Duration** in minutes.
+
+6. Tap **Write Tag**. Then hold the tag against the back of your phone.
+
+</Steps>
+
+Curbox shows **Tag written and registered**. Now hold your phone near the tag to use it.
+
+To see the settings of a tag that you wrote, tap **Load from tag**. Then hold the tag against your phone.
+
+<Screen
+  name="focus-main"
+  alt="The Focus tab. The NFC icon is the second icon at the top right."
+  marks={[{ x: 86.5, y: 9.8, w: 9, h: 3.8, label: 'Write Focus NFC Tag' }]}
+/>

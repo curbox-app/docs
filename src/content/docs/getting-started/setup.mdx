@@ -1,81 +1,167 @@
 ---
-title: Set Up Curbox
-description: How to install Curbox and grant the permissions it needs to work
+title: Set up Curbox
+description: Give Curbox 3 permissions so that it can block apps. This takes about 2 minutes.
 sidebar:
-  order: 2
+  order: 3
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Flow from '../../../components/Flow.astro';
 
+When you open Curbox for the first time, it asks for 3 permissions. Curbox cannot block apps without them.
 
-Curbox needs a few special permissions to do its job. This page walks you through each one. The whole process takes about five minutes.
+| Permission | Why Curbox needs it |
+| --- | --- |
+| **Display over other apps** | To show the warning screen on top of a blocked app. |
+| **Send Notifications** | To keep running in the background, and to send you reminders. |
+| **App Blocker (Accessibility)** | To see which app or website is open. This is the most important permission. |
 
+## Before you start
 
-## Install the App
-
-Use the fdroid app (not the website please, takes longer to set up) to install curbox.
-
-<Aside type="danger">
-Never download curbox from anywhere except the [official github releases](https://github.com/nethical6/curbox) or [fdroid](https://f-droid.org/). It uses extremely sensitive permissions to operate and may lead to complete takeover of your phone and all data by hackers remotely.
-</Aside>
-
-## Play Console Warnings and virus flags
-Honestly big corps just don't like curbox because it destroys their business.
-Your phone's security is just panicking and flagging the app as a virus because it needs deep control over your phone to block other apps. But it's actually completely safe for two main reasons: 
-
-[**Open source Nature**](https://en.wikipedia.org/wiki/Open_source)
--First, the app has an "open kitchen" policy where its code is totally public, meaning tech experts all over the world are constantly checking it to make sure the creator isn't sneaking in anything shady. 
-
-**Never connects to internet**
-- Second, and most importantly, the app literally does not have the ability to connect to the internet. Because your phone physically locks it out from going online, it is 100% impossible for it to spy on you or send your personal data anywhere, so your stuff is completely safe.
-
-Here's how to temporarily turn off play protect: 
-1. **Open the Play Store:**
-Launch the **Google Play Store** app on the Android phone.
-
-2. **Tap the profile icon:**
-Tap the profile picture or initial in the top right corner of the screen.
-
-3. **Select Play Protect:**
-Find and tap on **Play Protect** in the menu that pops up.
-
-4. **Open Settings:**
-Tap the gear icon (Settings) in the top right corner of the Play Protect screen.
-
-5. **Turn off scanning:** This stops the virus warnings.
-Toggle off the switch that says **Scan apps with Play Protect**.
-
-6. **Confirm the change:**
-Tap **Turn off** on the popup window to confirm. (The phone might ask for the PIN or fingerprint here).
-
-
-## Grant Permissions
-
-When you first open Curbox, an onboarding screen guides you through a few permissions. You can grant them one by one, or use Shizuku to grant them all automatically.
-
-<Aside type="tip">
-Shizuku is a tool that allows apps to access advanced permissions. [Learn more](https://shizuku.rikka.app/)
-</Aside>
+<Flow label="The first two setup screens">
+  <Screen size="sm" name="setup-terms" alt="The One quick thing screen, with the I agree button." caption="1. Read the terms. Then tap I agree." />
+  <Screen size="sm" name="setup-welcome" alt="The welcome screen. The button says Reduce the load on my willpower." caption="2. Tap the button at the bottom." />
+</Flow>
 
 <Steps>
-1. **Screen Overlay**
-   This lets Curbox display a pause screen on top of other apps when a block triggers. Tap the button, find Curbox in the list, and turn on **Display over other apps**.
 
-2. **Notifications**
-   Curbox uses a small notification to keep its service running in the background. Tap the button and allow notifications.
+1. Open Curbox.
 
-3. **Do Not Disturb**
-   Allows curbox to turn on dnd according to your schedules.
+2. Read the Terms and Conditions and the Privacy Policy. Then tap **I agree**.
 
-4. **App Blocker Accessibility**
-   This is the main permission. It lets Curbox see which app is on screen so it can block it when needed. Tap the button, find **Curbox** in the list, and turn it on.
+3. Tap **Reduce the load on my willpower.**
 
-5. **Usage Tracker Accessibility**
-   This lets Curbox track how long you spend in each app. Tap the button, find **Curbox** in the list, and turn it on.
 </Steps>
 
+## Give the permissions
 
-<Aside type="caution">
-If you're kinda dumbahh and still downloaded the app as a .apk file despite the earlier warning. You won't be able to give permissions like dnd and accessibility.
-In this case you'll have to give the app restricted settings permission. Just search yt on how to do that or install from fdroid app.
+The **Give us the keys.** screen shows the 3 permissions. Do them in order, from top to bottom.
+
+<Screen
+  name="setup-permissions"
+  alt="The Give us the keys screen. Display over other apps has a check mark. The other two do not."
+  marks={[
+    { x: 3.5, y: 45.2, w: 55, h: 4.4, label: 'Display over other apps', note: 'A check mark shows that this permission is done.' },
+    { x: 3.5, y: 50.3, w: 50, h: 4.4, label: 'Send Notifications' },
+    { x: 3.5, y: 55.4, w: 62, h: 4.4, label: 'App Blocker (Accessibility)', note: 'Gray means that you must do the permission above it first.' },
+    { x: 3, y: 86.6, w: 94, h: 7, label: 'Allow', note: 'Tap this button to start the next permission.' },
+  ]}
+/>
+
+### 1. Display over other apps
+
+<Steps>
+
+1. Tap **Allow**.
+
+2. Android opens a list of apps. Tap **Curbox**.
+
+3. Turn on **Allow display over other apps**.
+
+4. Push the back button to go back to Curbox.
+
+</Steps>
+
+### 2. Send Notifications
+
+<Steps>
+
+1. Read the note from Curbox. Then tap **Proceed**.
+
+2. Android asks a question. Tap **Allow**.
+
+</Steps>
+
+<Flow label="The notification permission screens">
+  <Screen size="sm" name="setup-notifications-explainer" alt="A note from Curbox that tells why it needs notifications." caption="Curbox tells you why. Tap Proceed." />
+  <Screen size="sm" name="setup-notifications-android" alt="Android asks: Allow Curbox to send you notifications?" caption="Android asks. Tap Allow." />
+</Flow>
+
+### 3. App Blocker (Accessibility)
+
+This permission has the most steps. Android shows a strong warning here. This warning is normal for every app blocker.
+
+<Steps>
+
+1. Read the note from Curbox. Then tap **Proceed**.
+
+2. Android opens the **Accessibility** settings. Under **Downloaded apps**, tap **Curbox App Blocker**.
+
+   On some phones, this list is under **Installed apps** or **Installed services**.
+
+3. Turn on **Use Curbox App Blocker**.
+
+4. Android asks if Curbox can have full control. Tap **Allow**.
+
+5. Curbox opens again by itself. If it does not, open Curbox.
+
+</Steps>
+
+<Flow label="The accessibility permission screens">
+  <Screen size="sm" name="setup-android-accessibility-list" alt="The Android Accessibility settings. Curbox App Blocker is the first item under Downloaded apps." caption="Tap Curbox App Blocker." marks={[{ x: 2, y: 14.4, w: 96, h: 8, label: 'Curbox App Blocker' }]} />
+  <Screen size="sm" name="setup-android-accessibility-switch" alt="The Curbox App Blocker settings page with the Use Curbox App Blocker switch." caption="Turn on the switch." marks={[{ x: 5, y: 23.6, w: 90, h: 7.6, label: 'Use Curbox App Blocker' }]} />
+  <Screen size="sm" name="setup-android-accessibility-allow" alt="Android asks: Allow Curbox App Blocker to have full control of your device?" caption="Tap Allow." marks={[{ x: 28, y: 62, w: 44, h: 4.8, label: 'Allow' }]} />
+</Flow>
+
+## Finish
+
+When all 3 permissions have a check mark, tap **Curb me!**. Curbox opens the **Usage** tab.
+
+<Screen
+  name="setup-permissions-done"
+  alt="All 3 permissions have a check mark. The button says Curb me!"
+  marks={[{ x: 3, y: 86.6, w: 94, h: 7, label: 'Curb me!', note: 'This button shows when all 3 permissions are done.' }]}
+/>
+
+<Aside type="tip" title="Do you have a backup?">
+The setup screen shows **Have a backup? You can only restore it now.** Tap it to bring back your rules from an old phone. You cannot restore a backup after setup. Read [Back up and move phones](../../settings/backup/).
 </Aside>
+
+## Android blocks a permission
+
+If you installed Curbox from GitHub or F-Droid, Android can block the accessibility step. You see **Restricted setting**. Curbox shows **Did Android say no?** on the setup screen.
+
+<Steps>
+
+1. Try to turn on **Curbox App Blocker** one time. Android must say no first. After that, the menu in the next steps shows.
+
+2. Open the Android **Settings** app.
+
+3. Go to **Apps** and tap **Curbox**. This page is called **App info**.
+
+4. Tap the 3 dots at the top right.
+
+5. Tap **Allow restricted settings**.
+
+6. Go back to Curbox. Do the **App Blocker (Accessibility)** step again.
+
+</Steps>
+
+If you need help, tap **Show me how** on the setup screen. Curbox shows each step with pictures.
+
+You can also use Shizuku to get past this message. Read the next section.
+
+## Use Shizuku for the permissions
+
+If Shizuku runs on your phone, the setup screen shows **Grant all permissions with Shizuku**. This button gives all 3 permissions with one tap. It also gets past the **Restricted setting** message.
+
+<Steps>
+
+1. Start Shizuku. Read [Set up Shizuku](../../settings/shizuku/).
+
+2. On the **Give us the keys.** screen, tap **Grant all permissions with Shizuku**.
+
+3. Read the note from Curbox. Then tap **Proceed**.
+
+4. If Shizuku asks, tap **Allow all the time**.
+
+5. Wait until the button shows **Permissions Granted!** Then tap **Curb me!**.
+
+</Steps>
+
+If the button shows **Error, Tap to Retry**, check that Shizuku runs. Then tap the button again.
+
+## Next step
+
+[Find your way around](../find-your-way/). Or go straight to [Make your first block](../first-block/).

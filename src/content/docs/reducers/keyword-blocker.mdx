@@ -1,205 +1,107 @@
 ---
-title: Keywords and Websites
-description: Block matching websites and URL paths in supported browsers
+title: Block websites
+description: Block a website, a part of a website, or every address that has a word in it. Works in most browsers.
 sidebar:
-  order: 4
+  order: 3
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-**Keywords And Websites** reads the address in a supported browser. Curbox shows a warning screen when the address matches a configured keyword.
+Curbox can block websites in your browser. You add websites to a group in **Apps and Websites**. The group's active hours and usage limit also apply to the websites.
+
+<Where path="Reducers > Apps and Websites > a group > Add websites and keywords" />
+
+## Add a website
+
+<Steps>
+
+1. Tap **Reducers**. Then tap **Apps and Websites**.
+
+2. Tap a group, or make a new group.
+
+3. Tap **Add websites and keywords**.
+
+4. Type a website. For example, type `reddit.com`.
+
+5. Tap **Add**.
+
+6. Tap **Done**. Then tap **Done** again to save the group.
+
+</Steps>
+
+<Screen
+  name="group-websites"
+  alt="The Websites and keywords screen. reddit.com and m.youtube.com/shorts/* are in the list."
+  marks={[
+    { x: 3.5, y: 32.6, w: 68, h: 5.6, label: 'Type here', note: 'One website or word at a time.' },
+    { x: 74.5, y: 33, w: 22, h: 5, label: 'Add' },
+    { x: 3.5, y: 40.3, w: 93, h: 11.5, label: 'Your list', note: 'Tap X to remove an item.' },
+    { x: 3.5, y: 27.4, w: 13, h: 3.6, label: 'Import', note: 'Add a list from a file.' },
+    { x: 24.5, y: 27.4, w: 14, h: 3.6, label: 'Export', note: 'Save your list to a file.' },
+    { x: 47, y: 27.4, w: 18, h: 3.6, label: 'Get lists', note: 'Ready lists, for example adult or gambling sites.' },
+  ]}
+/>
+
+## What to type
+
+Curbox reads the address of the website that is open. Then it compares the address with each item in your list.
+
+| You type | Curbox blocks | Curbox does not block |
+| --- | --- | --- |
+| `youtube.com` | All of youtube.com, and www.youtube.com | m.youtube.com, music.youtube.com |
+| `*.youtube.com` | youtube.com and all its subdomains, such as m.youtube.com | Other websites |
+| `youtube.com/shorts` | Only the Shorts pages on youtube.com | Other YouTube pages |
+| `/shorts` | The `/shorts` pages on all websites | Pages that do not have `/shorts` |
+| `youtube` | Each address that has the word "youtube" in it, including searches for it | Addresses without the word |
+| `r:` and a pattern | Addresses that match the pattern (for experts) | Addresses that do not match |
+
+### Special characters
+
+| Character | Meaning | Example |
+| --- | --- | --- |
+| `*` | Any characters, or none | `m.youtube.com/shorts/*` |
+| `?` | Exactly one character | `site?.com` blocks site1.com and site2.com |
+| `r:` | The rest is a regular expression | `r:^https?://(www\.)?example\.com/a.*` |
+
+<Aside type="caution" title="Plain words block a lot">
+Do not add a short plain word, such as `bet`. It blocks every address that has these letters, such as "alphabet". Use a full website, such as `bet365.com`, when you can.
+</Aside>
+
+## Get ready lists
+
+People share lists of websites for topics such as adult content, gambling or news.
+
+<Steps>
+
+1. Tap **Get lists**. Your browser opens the list page on GitHub.
+
+2. Open a list. Save the file to your phone.
+
+3. Go back to Curbox. Tap **Import**.
+
+4. Select the file.
+
+</Steps>
 
 ## Supported browsers
 
-Curbox supports these browsers:
+Curbox can read the address in these browsers:
 
-- Google Chrome
-- Brave
-- Firefox
-- IronFox
-- Firefox Focus
-- IceRaven
-- Fennec
-- Vivaldi
-- Opera
-- Cromite
-- Vanadium on GrapheneOS
+- Chrome, Brave, Opera, Vivaldi
+- Firefox, Firefox Focus, Fennec F-Droid, Iceraven, IronFox, Waterfox
+- Cromite, Vanadium, Calyx Chromium, /e/ browser, Bare browser, Helium, Aerium
 
-<Aside type="note">
-This reducer does not block a website in an unsupported browser. Use [App Pause](../app-pause/) to control an unsupported browser.
+If you use a different browser, Curbox cannot see the websites that you open in it. To block other browsers, tap the menu on the **Apps and Websites** screen. Then turn on **Block unsupported browser**.
+
+<Aside type="tip" title="Use the browser extension">
+Curbox also has an extension for Chrome and Firefox on a computer. Find it in **Info > Browser Extension**.
 </Aside>
 
-Developers can add a browser rule to the [Curbox project](https://github.com/nethical6/curbox/blob/main/CONTRIBUTING.md).
+## A website is not blocked
 
-## Keyword group controls
-
-| Control | Function |
-|---|---|
-| **Active Schedule** | Sets the days and times when the group applies |
-| **Usage Limit** | Sets the permitted use duration for matching websites during the active schedule |
-
-If **Usage Limit** is empty, Curbox blocks matching websites for the complete active schedule.
-
-Example: A group is active from 9:00 AM to 5:00 PM. An empty limit blocks each match immediately. A 15-minute limit permits 15 minutes of use before Curbox blocks the matches.
-
-## Create a keyword group
-
-![The Keywords And Websites screen with an empty group list and a plus button](../assets/keyword-blocker-screen.png)
-*Tap the plus button to create a keyword group.*
-
-<Steps>
-1. **Open Keywords And Websites**
-   Tap **Reducers**. Then, tap **Keywords And Websites**.
-
-2. **Create a group**
-   Tap the **+** button.
-
-3. **Enter a group name**
-   Enter a short name that identifies the websites.
-
-4. **Add keywords**
-   Enter one domain, path, word, wildcard pattern, or regular expression in each entry. See [Keyword syntax](#keyword-syntax).
-
-5. **Set the active schedule**
-   Tap **Active Schedule**. Select the days and times when the group applies.
-
-6. **Set a usage limit (optional)**
-   Tap **Usage Limit**. Enter the permitted use duration.
-
-7. **Configure the warning screen (optional)**
-   Tap **Configure Warning Screen**. Configure the action that is necessary to continue. Read [Unlock Challenges](../../unlock-challenges/overview/) for all options.
-
-8. **Save the group**
-   Tap **Done**. Curbox activates the group.
-</Steps>
-
-<Aside type="tip">
-You can import a prepared list from the [Curbox website packs repository](https://github.com/curbox-app/website_packs).
-</Aside>
-
-## Use a keyword in multiple groups
-
-You can put the same keyword in multiple groups. This lets you use different limits at different times.
-
-The active schedules for the shared keyword must not overlap. If they overlap, Curbox shows a warning. Change one schedule before you activate both groups.
-
-## Keyword syntax
-
-Select the least complex syntax that meets your requirement.
-
-### Block a complete website
-
-Enter the domain:
-
-```text
-youtube.com
-reddit.com
-twitter.com
-```
-
-Do not include `https://` or `www.`. Curbox normalizes these parts before it checks the address.
-
-### Block one website section
-
-Enter a domain and a path:
-
-```text
-youtube.com/shorts
-instagram.com/reels
-reddit.com/r/gaming
-```
-
-`youtube.com/shorts` blocks the Shorts section. It does not block other YouTube paths.
-
-### Block a path on all websites
-
-Start the entry with `/`:
-
-```text
-/shorts
-/reels
-/reel
-```
-
-For example, `/shorts` matches that path on each website.
-
-### Use a wildcard
-
-Use `*` to match zero or more characters:
-
-```text
-*.reddit.com
-youtube.com/watch*
-```
-
-`*.reddit.com` matches Reddit subdomains. `youtube.com/watch*` matches YouTube watch addresses with different query values.
-
-Use `?` to match one character.
-
-### Match a word in a domain
-
-Enter a word without a period or slash:
-
-```text
-youtube
-```
-
-This entry matches domains such as `youtube.com` and `youtube.co.uk`. It does not match the page content.
-
-### Use a regular expression
-
-Start a regular expression with `r:`:
-
-```text
-r:(?:shorts|reels|reel)
-```
-
-Use this syntax only when the other keyword types cannot make the required match.
-
-<Aside type="caution">
-Curbox skips a regular expression that has invalid syntax. Test the expression before you add it to a group.
-</Aside>
-
-## Import keywords from a file
-
-Create a text file with one keyword on each line:
-
-```text
-youtube.com/shorts
-instagram.com/reels
-/reel
-tiktok.com
-```
-
-Curbox ignores empty lines and duplicate entries.
-
-<Steps>
-1. **Open the keyword group**
-   Open the group that must receive the entries.
-
-2. **Open the group menu**
-   Tap the menu in the upper-right corner.
-
-3. **Import the file**
-   Tap **Import**. Select the text file.
-</Steps>
-
-## Correct common errors
-
-| Error | Correction |
-|---|---|
-| The entry contains `https://` or `www.` | Remove these parts. Enter `youtube.com`. |
-| The entry is too broad, such as `com` | Add a specific domain or path. |
-| The entry contains one complete video address | Remove the video identifier to match the complete section. |
-| A regular expression does not match | Check its syntax and test it again. |
-
-## Quick reference
-
-| Requirement | Entry |
-|---|---|
-| Block a complete website | `youtube.com` |
-| Block one section | `youtube.com/shorts` |
-| Block a path on all websites | `/shorts` |
-| Block all subdomains | `*.youtube.com` |
-| Match a domain word | `youtube` |
-| Use a regular expression | `r:(?:shorts\|reels)` |
+- Make sure that the group is on and that it is in its active hours.
+- Make sure that the browser is in the list above.
+- Look at the address in the browser. It must match what you typed. For example, `youtube.com` does not block `m.youtube.com`. Type `*.youtube.com` to block both.
+- Read [Problems and fixes](../../help/troubleshooting/).

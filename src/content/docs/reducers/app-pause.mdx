@@ -1,93 +1,156 @@
 ---
-title: App Pause
-description: Create scheduled app blocks and app usage limits
+title: Block apps
+description: Block apps at set times, or after a daily time limit. Put apps in groups so that one rule works for many apps.
 sidebar:
   order: 2
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-**App Pause** applies a schedule and an optional usage limit to a group of apps. When a block starts, Curbox shows the configured warning screen.
+**Apps and Websites** blocks apps and websites. You put them in a **group**. Then you give the group its rules:
 
-Focus Mode is for a session that you start manually. App Pause is for a group that follows a repeated schedule.
+- **Active hours**: when the group is on. For example, every day from 10 PM to 7 AM.
+- **Usage limit**: how much time you get during the active hours. For example, 30 minutes.
+- **Warning screen**: what you must do to get into a blocked app.
 
-## App Pause controls
+You can have many groups. For example, one group for social media at night and one group for games during work.
 
-Each App Pause group has these controls:
+<Where path="Reducers > Apps and Websites" />
 
-| Control | Function |
-|---|---|
-| **Active Schedule** | Sets the days and times when the group applies |
-| **Usage Limit** | Sets the permitted app-use duration during the active schedule |
+## Your groups
 
-If **Usage Limit** is empty, Curbox blocks the apps for the complete active schedule. If you set a limit, Curbox blocks the apps after you use that duration.
+<Screen
+  name="apps-websites-groups"
+  alt="The Apps and Websites screen with 4 groups: Social media, Videos, Bedtime and Work hours."
+  marks={[
+    { x: 2.5, y: 15.2, w: 95, h: 10, label: 'A group', note: 'Tap it to change its apps or rules.' },
+    { x: 83, y: 18.4, w: 12, h: 4, label: 'Switch', note: 'Turn the group on or off.' },
+    { x: 6, y: 23.5, label: 'Time left', note: 'How much time you have today.' },
+    { x: 2.5, y: 39.8, w: 95, h: 4.8, label: 'Waiting change', note: 'The group stays on until the wait ends. Tap Keep on to cancel the change.' },
+    { x: 73.5, y: 7.9, w: 8, h: 4, label: 'Help' },
+    { x: 85, y: 7.9, w: 9, h: 4, label: 'Menu', note: 'Has Block unsupported browser.' },
+    { x: 80.5, y: 86.8, w: 14, h: 6.4, label: 'New group' },
+  ]}
+/>
 
-Example: A group is active from 9:00 PM to 7:00 AM. An empty limit blocks the apps for that complete period. A 30-minute limit permits 30 minutes of use during that period.
+## Block an app after a time limit
 
-## Create an App Pause group
+Read [Make your first block](../../getting-started/first-block/). It shows each step with pictures.
+
+## Block apps at set times
+
+Use **Active Hours** to block apps at night, during work, or at other set times.
 
 <Steps>
-1. **Open Apps**
-   Tap **Reducers**. Then, tap **Apps**.
 
-2. **Create a group**
-   Tap the **+** button. Curbox opens **Create App Group**.
+1. Open a group, or make a new group.
 
-3. **Enter a name**
-   Enter a short name in **Name**.
+2. Tap **Active Hours**.
 
-4. **Select apps**
-   Tap **Select Apps**. Select one or more apps.
+3. Select **Daily** to use the same times each day. Select **Custom** to use different times on each day.
 
-5. **Set the active schedule**
-   Tap **Active Schedule**. Select the days and times when the group applies.
+4. Tap the start time and set it. Then tap the end time and set it.
 
-6. **Set a usage limit (optional)**
-   Tap **Usage Limit**. Enter the permitted use duration.
+   <Screen
+     name="active-hours-daily"
+     alt="The Active hours panel with Daily selected. The time is 09:00 AM to 05:00 PM."
+     marks={[
+       { x: 4.5, y: 75, w: 68.5, h: 5.2, label: 'All day, Daily, Custom' },
+       { x: 4.5, y: 82.6, w: 79, h: 5.6, label: 'Start time and end time' },
+       { x: 85, y: 83, w: 8.5, h: 4.6, label: 'Delete', note: 'Remove this time range.' },
+       { x: 4.5, y: 90.2, w: 38, h: 3.6, label: 'Add Time Range', note: 'Add a second time. For example, 1 PM to 2 PM.' },
+     ]}
+   />
 
-7. **Configure the warning screen (optional)**
-   Tap **Configure Warning Screen**. Configure the action that is necessary to continue. Read [Unlock Challenges](../../unlock-challenges/overview/) for all options.
+5. Tap **Done**.
 
-8. **Save the group**
-   Tap **Done**. Curbox activates the group.
+6. If you want the apps to be blocked for all of the active hours, do not set a usage limit.
+
+7. Tap **Done** at the bottom of the screen.
+
 </Steps>
 
-<Aside type="tip">
-Open the menu in the app selector to copy an app list from another reducer group.
+<Aside type="tip" title="A block at night">
+A time range can go past midnight. For example, set the start time to 10:00 PM and the end time to 7:00 AM.
 </Aside>
 
-## Configure an all-day or overnight schedule
+### Use different times on each day
 
-Set the start and end times to 12:00 AM for an all-day schedule.
+Select **Custom**. Then turn on each day that you want, and set a time for that day.
 
-Curbox automatically splits a time range that crosses midnight. For example, Curbox stores 11:00 PM to 2:00 AM as two adjacent ranges.
+<Screen
+  name="active-hours-custom"
+  alt="The Active hours panel with Custom selected. Each day of the week has a switch."
+  marks={[{ x: 4.5, y: 43.5, w: 92, h: 50, label: 'Days', note: 'Turn on a day to set its times.' }]}
+/>
 
-## Manage groups
+## How active hours and the usage limit work together
 
-The **Apps** screen shows the name, number of apps, and active schedule for each group.
+| Active hours | Usage limit | What happens |
+| --- | --- | --- |
+| All day | 30 minutes | You get 30 minutes each day. Then the apps are blocked until midnight. |
+| 10 PM to 7 AM | None | The apps are blocked from 10 PM to 7 AM. |
+| 9 AM to 5 PM | 15 minutes | Between 9 AM and 5 PM, you get 15 minutes. Outside these hours, the apps are not blocked. |
 
-Turn off the switch on a group card to pause the group. Turn on the switch to activate the group again.
+## Choose apps quickly
 
-## Use the same app in multiple groups
+The **Select Apps** screen has a menu at the top right. Use it to add many apps at the same time.
 
-You can put the same app in multiple groups. The active schedules for that app must not overlap.
+<Screen
+  name="select-apps-menu"
+  alt="The Select Apps menu with Auto Select options, Add a custom android package and Import from Group."
+  marks={[
+    { x: 36, y: 11, w: 62, h: 34.5, label: 'Auto Select', note: 'Select all apps of one type. For example, Auto Select Social.' },
+    { x: 36, y: 47, w: 62, h: 4.5, label: 'Add a custom android package', note: 'Add an app that is not in the list. Type its package name.' },
+    { x: 36, y: 52.2, w: 62, h: 4.5, label: 'Show all apps', note: 'Also show system apps.' },
+    { x: 36, y: 62, w: 62, h: 31, label: 'Import from Group', note: 'Copy the apps from another group.' },
+  ]}
+/>
 
-If two schedules overlap, Curbox shows a warning. Change one schedule before you activate both groups.
+At the top of the list, **Add new apps automatically** adds each app that you install later. Use it with **Auto Select Social**, for example, to block new social apps too.
 
-### Example: daytime limit and overnight block
+## Block websites in the same group
 
-| Group | Active schedule | Usage limit |
-|---|---|---|
-| Instagram Daytime | 9:00 AM to 10:00 PM | 45 minutes |
-| Instagram Night Block | 10:00 PM to 9:00 AM | Empty |
+Tap **Add websites and keywords** in the group. Time on these websites counts toward the same usage limit as the apps. Read [Block websites](../keyword-blocker/).
 
-The daytime group permits 45 minutes of use. The night group blocks Instagram for the complete overnight period.
+## Turn off a group
 
-### Example: weekday and weekend limits
+<Steps>
 
-| Group | Active schedule | Usage limit |
-|---|---|---|
-| Social Weekday Limit | Monday through Friday, all day | 30 minutes |
-| Social Weekend Limit | Saturday and Sunday, all day | 90 minutes |
+1. Tap the switch next to the group.
 
-Each group has an independent usage counter.
+2. If the group is on now, Curbox shows its warning screen first. Do the task on the warning screen.
+
+3. Select how long the group stays off:
+
+   - **5 minutes**, **15 minutes** or **1 hour**
+   - **Until you turn it back on**
+   - **Custom minutes**: type a number of minutes
+
+</Steps>
+
+If you use [Tamper protection](../tamper-protection/), the group does not turn off at once. It stays on until the wait ends. The group shows **Still on. Turns off in** and the time left. To cancel the change, tap **Keep on**.
+
+## Change or delete a group
+
+<Steps>
+
+1. Tap the group.
+
+2. Make your changes. Then tap **Done**.
+
+</Steps>
+
+To delete the group, tap the group. Then tap **Delete Group**.
+
+## Block browsers that Curbox cannot read
+
+Curbox can read the website address in most browsers. If you use a browser that Curbox cannot read, you can get around a website block. To stop this, tap the menu at the top right. Then turn on **Block unsupported browser**. Read [Block websites](../keyword-blocker/#supported-browsers) for the list of browsers that Curbox can read.
+
+## Related
+
+- [The warning screen](../../unlock-challenges/overview/): make it harder to get into a blocked app.
+- [Tamper protection](../tamper-protection/): make yourself wait before a looser rule starts.
+- [Focus mode](../../focus/focus-mode/): block apps for one session, when you start it.

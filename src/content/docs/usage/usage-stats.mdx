@@ -1,84 +1,139 @@
 ---
-title: Usage Stats
-description: View your device-use statistics and export the data to a CSV file
+title: Usage stats
+description: See how much time you spend on your phone and in each app. Share a card, add a widget, or export your data.
 sidebar:
   order: 1
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-The **Usage** screen shows your screen time and your app use. It can also show website and short-form video statistics.
+The **Usage** tab shows your screen time. Screen time is the time that you spend with your phone on. Curbox also counts short videos and the websites that you visit.
 
-## View app statistics
+<Where path="Usage" />
 
-The **TOTAL TODAY** value shows your total screen time for the current day. The chart below this value shows one bar for each day of the week.
+## Today and this week
 
-Tap a bar to see the total for that day. Use the arrows to show a different week.
+<Screen
+  name="usage-main"
+  alt="The Usage tab. It shows 2 hours 48 minutes today, a bar chart for the week, and a list of apps."
+  marks={[
+    { x: 3, y: 13.4, w: 40, h: 11.2, label: 'Total today' },
+    { x: 3, y: 26.5, w: 64, h: 15.5, label: 'Week chart', note: 'Tap a bar to see that day.' },
+    { x: 3, y: 47.8, w: 94, h: 4, label: 'Week', note: 'Tap the arrows to see other weeks.' },
+    { x: 3, y: 56, w: 94, h: 27, label: 'Apps', note: 'Your apps, from the most time to the least. Tap an app for more.' },
+    { x: 79, y: 14.7, w: 7.6, h: 3.8, label: 'Share', note: 'Make a card to share.' },
+    { x: 88.4, y: 14.7, w: 7.6, h: 3.8, label: 'Menu' },
+  ]}
+/>
 
-The app list shows the use duration for each app. Scroll down to see all apps.
+Each app in the list shows the time that you spent in it. For apps with short videos, it also shows:
 
-## View website statistics
+- **Short form videos scrolled**: the number of short videos.
+- **Duration**: the time in short videos.
+- **Average attention span**: the average time on one video.
 
-Curbox can measure website use in a supported browser. The website statistics appear below the app list and are grouped by browser.
+## See one app
 
-If a browser is not supported, Curbox does not show website statistics for that browser.
+Tap an app in the list. Curbox shows its details.
 
-## View short-form video statistics
+<Screen
+  name="usage-app-details"
+  alt="The details for Instagram. 30 minutes today, 8 opens, 3 minutes per open, busiest hour 6 PM."
+  marks={[
+    { x: 4, y: 23.2, w: 92, h: 11.4, label: 'Total today' },
+    { x: 4, y: 36.6, w: 92, h: 8.6, label: 'Opens, Per open, Busiest hour', note: 'How often you open the app, and when you use it most.' },
+    { x: 4, y: 54.2, w: 70, h: 4.4, label: 'Day by day', note: 'Select 7, 14 or 30 days.' },
+    { x: 4, y: 59.6, w: 92, h: 28.4, label: 'Daily average and chart', note: 'The dashed line is your daily average.' },
+  ]}
+/>
 
-The short-form video section shows these values:
+Scroll down to see more:
 
-- Number of watched videos
-- Total watch duration
-- Average attention duration
+<Screen
+  name="usage-app-details-2"
+  alt="More details for Instagram: time of day, short videos, and active reducers."
+  start={5}
+  marks={[
+    { x: 4, y: 1.8, w: 92, h: 29.6, label: 'Time of day', note: 'When you use the app. Tap a bar for details.' },
+    { x: 4, y: 34.4, w: 92, h: 11.8, label: 'Short videos', note: 'Videos, time spent and attention span.' },
+    { x: 4, y: 49.6, w: 92, h: 40, label: 'Active reducers', note: 'The groups that include this app. Turn them on or off here.' },
+  ]}
+/>
 
-## Exclude an app
+## The menu
 
-Some background apps can add unwanted data to your statistics.
+Tap the 3 dots at the top right of the **Usage** tab.
+
+<Screen
+  name="usage-menu"
+  alt="The Usage menu."
+  marks={[{ x: 45, y: 20.2, w: 53, h: 46.6, label: 'Menu items' }]}
+/>
+
+| Item | What it does |
+| --- | --- |
+| **Weekly usage** | Shows the chart by week instead of by day. |
+| **Advanced analytics** | Opens more charts. Read [Advanced analytics](../advanced-analytics/). |
+| **Select background art** | Changes the dot picture behind your screen time. |
+| **Screen time recaps** | Sends you a notification with your screen time: every night, at the end of each week, or at the end of each month. |
+| **Select Ignored Apps** | Hides apps from your stats. For example, a music app. |
+| **Refresh** | Loads your stats again. |
+| **Add Widget to Homescreen** | Adds the **Dot Art** widget, with your screen time today, to your home screen. |
+| **Export Data as CSV** | Saves your usage history to a file that you can open in a spreadsheet app. |
+| **Help** | Opens this guide. |
+
+## Share your screen time
+
+Tap the share icon at the top of the **Usage** tab. Curbox makes a card with your screen time.
+
+<Screen
+  name="story-card"
+  alt="A screen time card with a dot picture of Saturn and 2h 48m."
+  marks={[
+    { x: 4, y: 4.8, w: 64, h: 4, label: 'Size', note: 'Story 9:16, Post 4:5 or Square 1:1.' },
+    { x: 4, y: 78.8, w: 92, h: 5, label: 'What the card shows', note: 'Total, Top 3 apps, Attention span or Last 3 days.' },
+    { x: 4, y: 85, w: 60, h: 4.4, label: 'Colors' },
+    { x: 76.5, y: 85, w: 20, h: 4.4, label: 'Picture' },
+    { x: 7, y: 91, w: 9, h: 4.6, label: 'Save', note: 'Save the card to your phone.' },
+    { x: 22, y: 90.4, w: 75, h: 5.8, label: 'Share' },
+  ]}
+/>
+
+## Bring in your past screen time
+
+On a new phone, Curbox has no history. Curbox can copy your last few days from Digital Wellbeing. Then your charts fill in, and Curbox can [suggest groups](../../getting-started/first-block/#let-curbox-suggest-a-block) at once.
 
 <Steps>
-1. **Open the Usage menu**
-   Tap the menu in the upper-right corner of the **Usage** screen.
 
-2. **Open the ignore list**
-   Tap **Ignore List**.
+1. Tap **Usage**.
 
-3. **Select apps**
-   Add each app that you do not want in the statistics.
+2. On the card **Bring in your past screen time**, tap **Import**.
+
+3. If Android asks, give Curbox **usage access**. Tap **Curbox** in the list. Then turn on the switch.
+
 </Steps>
 
-## Export usage data
+<Screen
+  name="usage-first-day"
+  alt="The Usage tab on the first day. A card says: Bring in your past screen time."
+  marks={[
+    { x: 3, y: 54.2, w: 94, h: 23.4, label: 'Bring in your past screen time' },
+    { x: 68, y: 70.4, w: 24, h: 4.8, label: 'Import' },
+  ]}
+/>
 
-<Steps>
-1. **Open the Usage menu**
-   Tap the menu in the upper-right corner.
+The imported numbers can be a little different from the real numbers.
 
-2. **Start the export**
-   Tap **Export**.
+If Curbox was off for a time, it can ask to **Fill in missed screen time**. Tap yes to add the missing time from your phone's own record.
 
-3. **Select an export type**
-   Select **Daily Breakdown**, **Total Summary**, or **Both**.
+## How long Curbox keeps your history
 
-4. **Save the file**
-   Select a location for the CSV file.
-</Steps>
+Curbox keeps your full history on your phone. After 28 days, it keeps a summary for each month instead of each day. It does not delete your history.
 
-The export types contain this data:
-
-| Export type | Data |
-|---|---|
-| **Daily Breakdown** | One row for each app on each day |
-| **Total Summary** | One total row for each app |
-| **Both** | The daily breakdown and the total summary |
-
-## Add a home-screen widget
-
-Curbox has these widgets:
-
-- **Screentime Widget** shows the total screen time for the current day.
-- **Reels Widget** shows the number of short-form videos for the current day.
-
-Open the **Usage** menu, and tap **Pin Widget**. Then, select a widget.
+To delete your history, go to **Info** and tap **Clear usage history**. Curbox keeps today's usage, so that your time limits still work.
 
 <Aside type="note">
-Your home-screen app controls the final widget position and size.
+Curbox counts the time only when its accessibility permission is on. If the numbers look too low, read [Problems and fixes](../../help/troubleshooting/).
 </Aside>

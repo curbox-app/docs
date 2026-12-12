@@ -1,0 +1,99 @@
+---
+title: Settings
+description: All the settings on the Info tab, from usage tracking to themes and backups.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+The settings for Curbox are on the **Info** tab. Scroll down to see all of them.
+
+<Where path="Info" />
+
+## Blocking and tracking
+
+<Screen
+  name="settings-tracking"
+  alt="The Usage tracking card with App Usage Tracking and Website Usage Tracking switches."
+  marks={[
+    { x: 4, y: 26.8, w: 92, h: 5.6, label: 'App Usage Tracking' },
+    { x: 4, y: 33, w: 92, h: 5.6, label: 'Website Usage Tracking' },
+    { x: 11, y: 40.4, w: 78, h: 5.4, label: 'Clear usage history' },
+    { x: 4, y: 51, w: 92, h: 27, label: 'Launcher suspension mode' },
+  ]}
+/>
+
+| Setting | What it does |
+| --- | --- |
+| **App Usage Tracking** | Counts the time that you spend in each app. |
+| **Website Usage Tracking** | Counts the time that you spend on each website. |
+| **Clear usage history** | Deletes your usage history. Curbox keeps today's usage, so that your time limits still work. |
+
+<Aside type="caution">
+If you turn off tracking, time limits stop working for those apps or websites.
+</Aside>
+
+### Launcher suspension mode
+
+With this mode, blocked apps turn gray on your home screen. Your phone does not open them, also when Curbox is closed. This works for focus mode and for app groups.
+
+Turn on **Pause blocked apps** to use it. It needs [Shizuku](../shizuku/) or the [Commitment Lock](../../reducers/commitment-lock/) app.
+
+Paused apps unpause by themselves when you uninstall Curbox or restart your phone. With the Commitment Lock app, apps stay paused after a restart.
+
+### Ghost apps
+
+Some apps show for less than a second. For example, a chat bubble or a quick system check. Then Curbox can think that you left your app. Grayscale can flicker, or an app can ask you to unlock it again.
+
+Curbox learns these apps as you use it, and ignores them. To add an app yourself, tap **Choose ghost apps**.
+
+<Screen
+  name="settings-suspension-ghost"
+  alt="Launcher suspension mode and Ghost apps settings."
+  marks={[
+    { x: 4, y: 29, w: 40, h: 4, label: 'Pause blocked apps' },
+    { x: 4, y: 44, w: 92, h: 32.2, label: 'Ghost apps' },
+  ]}
+/>
+
+## Look and feel
+
+<Screen
+  name="settings-look"
+  alt="Theme, Language and Art animations settings."
+  marks={[
+    { x: 4, y: 11.6, w: 92, h: 17.6, label: 'Theme', note: 'Pick the colors of the app.' },
+    { x: 4, y: 32.4, w: 92, h: 7.2, label: 'Language' },
+    { x: 4, y: 42, w: 92, h: 24.4, label: 'Art animations' },
+  ]}
+/>
+
+- **Theme**: select the colors that you like. For example, **Wallpaper** uses the colors of your wallpaper.
+- **Language**: select the language of Curbox.
+- **Art animations**: the dot picture on the **Usage** tab moves when you touch it. If Curbox is slow, turn on **Turn off art animations**. Curbox can turn them off by itself on slow phones.
+
+## Your data
+
+- **Back up settings**: save your rules and usage history to a file. Read [Back up and move phones](../backup/).
+- **Crash Logs**: see and share error reports, to help fix Curbox.
+- **Banking app not opening?**: read [Problems and fixes](../../help/troubleshooting/#a-banking-app-does-not-open).
+
+## About
+
+<Screen
+  name="settings-about"
+  alt="The About section with links to Discord, Contributors, Official Documentation, Browser Extension, Instagram and GitHub."
+  marks={[{ x: 4, y: 32, w: 92, h: 47, label: 'About', note: 'Links to the community, this guide, the browser extension and the code.' }]}
+/>
+
+| Item | What it opens |
+| --- | --- |
+| **Join the Discord** | Chat with people who use Curbox. Ask for help or new scripts. |
+| **Contributors** | The people who build Curbox. |
+| **Official Documentation** | This guide. |
+| **Browser Extension** | Curbox for Chrome and Firefox on a computer. |
+| **Instagram** | @curb.me |
+| **GitHub** | The code of Curbox. Report a problem here. |

@@ -1,73 +1,86 @@
 ---
-title: Short-Form Video Content
-description: Block short-form videos with a schedule, time limit, or video limit
+title: Block reels and shorts
+description: Stop Instagram Reels, YouTube Shorts and TikTok videos, but keep the rest of each app.
 sidebar:
-  order: 3
+  order: 4
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-**Short-Form Video Content** blocks short-form videos when a configured condition is true. You can use a schedule, a watch-time limit, a video-count limit, or a combination.
+**Short-Form Video** blocks short videos that you scroll one after the other. The rest of the app still works. For example, you can still send messages on Instagram, but you cannot watch Reels.
 
-## Supported apps
+When you open a reel or a short, Curbox goes back out of it. Then it shows the warning screen.
 
-Curbox includes support for these official apps:
+<Where path="Reducers > Short-Form Video" />
 
-- Instagram and Instagram Lite for Reels
-- YouTube for Shorts
-- Facebook for Reels (experimental)
-- TikTok
+## Apps that Curbox can block
 
-Community-maintained rules also support these modified apps:
+| App | Also works with |
+| --- | --- |
+| Instagram (Reels) | Instagram Lite, MyInsta |
+| YouTube (Shorts) | YouTube ReVanced, Morphe |
+| Facebook (Reels) | |
+| Snapchat (Spotlight) | |
+| TikTok | |
 
-- MyInsta
-- YouTube ReVanced
-- Morphe
-
-Support for a modified app can stop after an app update. Report a problem or contribute a rule in the [Curbox repository](https://github.com/nethical6/curbox).
-
-## Controls
-
-| Control | Function |
-|---|---|
-| **Active Schedule** | Sets the days and times when the configuration applies |
-| **Usage Limit** | Sets the permitted watch duration during the active schedule |
-| **Configure Reel Count** | Sets the permitted number of short-form videos |
-| **Allowed Apps** | Excludes selected apps from this configuration |
-
-If **Usage Limit** is empty, Curbox blocks short-form videos for the complete active schedule.
-
-<Aside type="note">
-The time and video counters include all supported apps. For example, 10 Instagram Reels and 10 YouTube Shorts equal 20 videos.
-</Aside>
-
-## Configure a short-form video block
+## Turn on the block
 
 <Steps>
-1. **Open Short-Form Video Content**
-   Tap **Reducers**. Then, tap **Short-Form Video Content**.
 
-2. **Turn on the reducer**
-   Turn on the switch in the upper-right corner.
+1. Tap **Reducers**. Then tap **Short-Form Video**.
 
-3. **Set the active schedule**
-   Tap **Active Schedule**. Select the days and times when the block applies.
+2. Turn on **Block Short Form Content**.
 
-4. **Set a watch-time limit (optional)**
-   Tap **Usage Limit**. Enter the permitted watch duration.
-
-5. **Set a video limit (optional)**
-   Tap **Configure Reel Count**. Enter the permitted number of videos.
-
-6. **Exclude apps (optional)**
-   Tap **Allowed Apps**. Select each app that Curbox must exclude.
-
-7. **Configure the warning screen (optional)**
-   Tap **Configure Warning Screen**. Configure the action that is necessary to continue. Read [Unlock Challenges](../../unlock-challenges/overview/) for all options.
 </Steps>
 
-<Aside type="caution">
-A single time range cannot cross midnight. Use two ranges for an overnight schedule.
+Curbox now blocks all short videos in these apps, all day.
+
+<Screen
+  name="short-video-blocker"
+  alt="The Block Short Form Content screen. The main switch is on."
+  marks={[
+    { x: 84, y: 8.2, w: 13, h: 4.6, label: 'Block Short Form Content', note: 'The main switch.' },
+    { x: 4, y: 20.2, w: 92, h: 5, label: 'Active Hours', note: 'When the block is on.' },
+    { x: 4, y: 26.8, w: 92, h: 5, label: 'Usage Limit during active hours', note: 'Time you can watch before the block starts.' },
+    { x: 4, y: 34.2, w: 92, h: 5, label: 'Videos allowed during active hours', note: 'Number of videos you can watch before the block starts.' },
+    { x: 4, y: 40.8, w: 92, h: 5, label: 'App Exceptions', note: 'Apps where short videos are not blocked.' },
+    { x: 4, y: 47.8, w: 92, h: 4.4, label: 'Allow Instagram Reels opened from DM inbox', note: 'Watch a reel that a friend sends you.' },
+    { x: 4, y: 54.4, w: 92, h: 5, label: 'Configure Warning Screen' },
+  ]}
+/>
+
+## Allow some videos each day
+
+You can let yourself watch some videos before the block starts. Use a time limit, a number of videos, or both.
+
+<Steps>
+
+1. Tap **Usage Limit during active hours**. Set the time. Then tap **Done**.
+
+2. Tap **Videos allowed during active hours**. Type the number of videos. Then tap **Done**.
+
+</Steps>
+
+When you reach the first limit, Curbox blocks short videos until the active hours end. A value of 0 means that there is no limit of that type.
+
+## Keep one app open
+
+Tap **App Exceptions**. Then select the apps where you want to watch short videos. Curbox does not block short videos in these apps.
+
+## Watch reels that friends send you
+
+Friends often send reels in Instagram messages. To watch these reels, turn on **Allow Instagram Reels opened from DM inbox**. Curbox still blocks the Reels tab.
+
+## Turn off the block
+
+Turn off **Block Short Form Content**. Curbox shows the warning screen first. Then you select how long the block stays off.
+
+<Aside type="tip" title="Count your videos instead">
+If you do not want to block short videos, count them. The [Short video counter](../video-counter/) shows a number on the screen for each video that you watch.
 </Aside>
 
-For 11:00 PM to 2:00 AM, use 11:00 PM to 12:00 AM and 12:00 AM to 2:00 AM.
+<Aside type="note" title="A video is not blocked">
+Apps change often. After an app update, Curbox can miss some videos for a short time. Update Curbox to get the newest fixes. If the problem stays, tell us on [Discord](https://discord.com/invite/Vs9mwUtuCN).
+</Aside>

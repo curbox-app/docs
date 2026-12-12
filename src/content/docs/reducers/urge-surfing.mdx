@@ -1,0 +1,53 @@
+---
+title: Urge surfing
+description: Ride out a strong urge to open an app. Rate the urge, do a calm activity for 3 minutes, then rate it again.
+sidebar:
+  order: 17
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Flow from '../../../components/Flow.astro';
+import Where from '../../../components/Where.astro';
+
+An urge to open an app is like a wave. It goes up, reaches a peak and then goes down, usually in a few minutes. **Urge surfing** helps you wait until it goes down.
+
+<Where path="Reducers > Self awareness > Urge Surfing" />
+
+## Ride out an urge
+
+On a warning screen, tap **I'm struggling**. Then:
+
+<Steps>
+
+1. Rate how strong the urge is. Tap a number from 0 to 10. 0 means no urge. 10 means that it is all you can think about.
+
+2. Select an activity:
+
+   - **Play a calm puzzle**: drag blocks onto a board. There is no score.
+   - **Move your body**: do squats, climb stairs or walk fast.
+
+3. Do the activity for 3 minutes.
+
+4. Rate the urge again. Most of the time, the number is lower.
+
+</Steps>
+
+<Flow label="Urge surfing screens">
+  <Screen size="sm" name="urge-rate" alt="How strong is the craving? Numbers from 0 to 10." caption="1. Rate the urge." />
+  <Screen size="sm" name="urge-choose" alt="Ride it out for 3 minutes. Play a calm puzzle or Move your body." caption="2. Select an activity." />
+</Flow>
+
+## Settings
+
+<Screen
+  name="urge-settings"
+  alt="The Urge Surfing settings screen."
+  marks={[
+    { x: 3, y: 28.4, w: 94, h: 4.6, label: 'Show "I\'m struggling" on block screens' },
+    { x: 3, y: 34.8, w: 94, h: 4.4, label: 'Offer help after 3 unlocks in a row', note: 'The warning screen offers help, also when the switch above is off.' },
+    { x: 3, y: 53.6, w: 94, h: 7.6, label: 'Your cravings', note: 'Your results show here.' },
+  ]}
+/>
+
+If you get past the warning screen 3 times in a row, this is a sign of a strong urge. Then Curbox offers help. Tap **Cancel** to start the count again.

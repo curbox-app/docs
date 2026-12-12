@@ -1,0 +1,12 @@
+---
+/** The logo mark, "Curbox" and a quiet "docs" next to it. */
+import { logos } from 'virtual:starlight/user-images';
+const { siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="site-title sl-flex" translate="no">
+  {logos.dark && <img class="light:sl-hidden" alt="" src={logos.dark.src} width="14" height="28" />}
+  {logos.light && <img class="dark:sl-hidden" alt="" src={logos.light.src} width="14" height="28" />}
+  <span class="site-title__name">Curbox</span>
+  <span class="site-title__docs">docs</span>
+</a>

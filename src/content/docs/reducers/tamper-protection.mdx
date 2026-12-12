@@ -1,46 +1,62 @@
 ---
-title: Tamper Protection
-description: Add controls that make Curbox more difficult to remove or turn off
+title: Tamper protection
+description: Make it harder to undo your rules in a weak moment. Use a wait, a commitment lock, or both.
 sidebar:
-  order: 11
+  order: 20
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-**Tamper Protection** makes common bypass actions more difficult. It uses the Android device administrator permission and the Curbox accessibility service.
+In a weak moment, it is easy to turn off a block. **Tamper protection** makes this harder. It has two parts. You can use one part or both.
 
-## Actions that Curbox monitors
+| Part | What it does |
+| --- | --- |
+| **Wait before looser rules** | A change that makes a rule weaker starts only after a wait. For example, 1 day. A change that makes a rule stronger starts at once. |
+| **Commitment lock** | Curbox cannot be uninstalled, stopped or turned off until you unlock the lock. |
 
-While Tamper Protection is active, Curbox monitors attempts to:
+<Where path="Reducers > Advanced > Tamper protection" />
 
-- Uninstall Curbox
-- Remove its device administrator permission
-- Turn off its accessibility service
-- Open Android settings that can turn off its protection
+<Screen
+  name="tamper-protection"
+  alt="The Tamper protection screen. The wait is 1 day. One change is waiting: Videos turns off in 23 hours 48 minutes."
+  marks={[
+    { x: 3, y: 15.6, w: 94, h: 9, label: 'Commitment lock', note: 'Not in the Google Play version.' },
+    { x: 3, y: 28.4, w: 94, h: 30, label: 'When should a looser rule start?', note: 'Select a wait. Then save.' },
+    { x: 3, y: 65, w: 94, h: 14, label: 'Changes waiting to apply', note: 'Tap Cancel to stop a change.' },
+    { x: 24, y: 84, w: 52, h: 3.6, label: 'Locked out? Use an escape key' },
+  ]}
+/>
 
-When Curbox detects one of these actions, it closes the applicable screen or returns to the previous screen.
+## Wait before looser rules
 
-## Unlock methods
+Select a wait, such as **1 day**. After that, when you turn off a block or give yourself more time, the change waits for 1 day. The block stays on during the wait. Most urges go away long before the wait ends.
 
-| Method | Function |
-|---|---|
-| **Password** | Turns off Tamper Protection after you enter the correct password |
-| **Timed unlock** | Turns off Tamper Protection after the selected number of days; you cannot cancel this timer |
-| **One-day wait** | Turns off Tamper Protection after one day; you can cancel the request during the wait |
+The wait also applies after **I lost my unlock key**. Without a wait, you can turn off a block in 5 minutes, also when it uses a code, an NFC tag or a friend. With a wait, the block stays on until the wait ends.
 
-Select an unlock method that you can complete when you must change a necessary Android setting.
+Read [Wait before looser rules](../settings-change-delay/).
 
-## Interaction with Settings Change Delay
+## Commitment lock
 
-[Settings Change Delay](../settings-change-delay/) can require Tamper Protection to be off. If this option is active, a weaker settings change has two conditions:
+The commitment lock is the strongest protection. It uses a free helper app called **Commitment Lock**. While it is locked, you cannot remove Curbox or turn off its accessibility permission.
 
-- Its delay must end.
-- Tamper Protection must be off.
+Read [Commitment Lock](../commitment-lock/).
 
-Curbox does not apply the pending change until both conditions are true.
+<Aside type="caution" title="Try Curbox without protection first">
+Use Curbox for a few days before you turn on tamper protection. Make sure that your limits feel right. A rule that is too strict and that you cannot change quickly can be very hard.
+</Aside>
 
-## Limitations
+## Escape key
 
-<Aside type="caution">
-Tamper Protection adds resistance, but it is not an absolute security control. A factory reset or another system-level action can remove the protection.
+If you are stuck, the Curbox developer can send you an **escape key**. The key turns off every wait and unlocks the commitment lock, all at the same time. It works only on your phone, and only one time.
+
+1. Tap **Locked out? Use an escape key**.
+2. Tap **Send code**. Send the code to the developer.
+3. When you get the key, paste it. Then tap **Use key**.
+
+Your blocks still work after you use the key. But you can change them at once.
+
+<Aside type="note">
+If you use the Commitment Lock app, update it before you use the key. An old version of the app cannot be unlocked with the key.
 </Aside>

@@ -1,0 +1,52 @@
+---
+title: Advanced analytics
+description: See where your time goes, hour by hour and day by day. Read your past unlock reasons in the intent log.
+sidebar:
+  order: 2
+---
+
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+**Advanced analytics** shows more about your screen time. It helps you find patterns. For example, it can show that you use your phone most at 7 PM.
+
+<Where path="Reducers > Reducer logs > Advanced analytics" />
+
+You can also open it from the menu on the **Usage** tab.
+
+## At a glance
+
+<Screen
+  name="analytics-glance"
+  alt="Advanced analytics for 7 days. 36 hr 56 mins total screen time. 5 hr 16 mins daily average."
+  marks={[
+    { x: 4, y: 11.3, w: 82, h: 3.6, label: 'Time range', note: '7, 14, 30 or 90 days.' },
+    { x: 4, y: 23.4, w: 92, h: 38, label: 'At a glance', note: 'Total time, daily average, change from before, app opens and more.' },
+    { x: 4, y: 64.8, w: 92, h: 22, label: 'Summary', note: 'What the numbers mean, in plain words.' },
+  ]}
+/>
+
+## Hour by hour and your week
+
+Scroll down to see when you use your phone.
+
+<Screen
+  name="analytics-hours"
+  alt="Hour by hour chart, time of day bars, and a week heatmap."
+  start={4}
+  marks={[
+    { x: 3, y: 12.8, w: 94, h: 20.6, label: 'Hour by hour', note: 'Total time in each hour of the day. Tap a bar for details.' },
+    { x: 3, y: 38, w: 94, h: 33.4, label: 'Time of day', note: 'Night, morning, afternoon and evening.' },
+    { x: 3, y: 79, w: 94, h: 18, label: 'Your week', note: 'Each square is one hour. Darker squares mean more time.' },
+  ]}
+/>
+
+Scroll down more to see **Day by day**. Tap a bar to see that day. The dashed line is your daily average.
+
+## Intent log
+
+If you use the task **Say why you are opening it**, Curbox saves each reason that you write. The **Intent log** shows your reasons, with the app and the time.
+
+<Where path="Reducers > Reducer logs > Intent log" />
+
+Read your reasons from time to time. You can learn why you open an app. For example, "bored" or "just checking".

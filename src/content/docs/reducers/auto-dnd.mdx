@@ -1,43 +1,50 @@
 ---
 title: Auto DND
-description: Turn on Do Not Disturb during a repeated schedule
+description: Turn on Do Not Disturb by itself at set times, so that calls and alerts do not distract you.
 sidebar:
-  order: 6
+  order: 14
 ---
 
-import { Steps, Aside } from '@astrojs/starlight/components';
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
 
-**Auto DND** turns on Android Do Not Disturb during a configured schedule. It turns off Do Not Disturb when the schedule ends.
+**Auto DND** turns on Do Not Disturb at the times that you set. Do Not Disturb stops sounds and alerts. When the time ends, Curbox turns Do Not Disturb off again.
 
-Auto DND requires Do Not Disturb access. 
+<Where path="Reducers > Auto DND" />
 
-## Create an Auto DND group
-
-![The Auto DND screen with an empty group list and a plus button](../assets/auto-dnd-screen.png)
-*Tap the plus button to create a group.*
+## Make an Auto DND group
 
 <Steps>
-1. **Open Auto DND**
-   Tap **Reducers**. Then, tap **Auto DND**.
 
-2. **Create a group**
-   Tap the **+** button.
+1. Tap **Reducers**. Then tap **Auto DND**.
 
-3. **Enter a group name**
-   Enter a name that identifies the schedule.
+2. Tap **+** at the bottom right.
 
-4. **Set the schedule**
-   Tap **Time Schedule**. Select the days and times for Do Not Disturb.
+3. Tap **Name** and type a name. For example, type `Work`.
 
-5. **Save the group**
-   Tap **Done**. Curbox activates the schedule.
+4. Tap **Configure Schedule**. Set the days and the times. Then tap **Done**.
+
+5. Tap **Done**.
+
+6. If Android asks, give Curbox **Do Not Disturb** access. Tap **Curbox** in the list. Then turn on the switch.
+
 </Steps>
 
-<Aside type="caution">
-A single Auto DND time range cannot cross midnight. Use two ranges for an overnight schedule.
+<Screen
+  name="auto-dnd-create"
+  alt="The Create Auto DND Group screen with Name and Configure Schedule."
+  marks={[
+    { x: 4, y: 15.2, w: 92, h: 6, label: 'Name' },
+    { x: 4, y: 24.4, w: 92, h: 5.8, label: 'Configure Schedule', note: 'The days and times for Do Not Disturb.' },
+    { x: 61, y: 86.8, w: 30, h: 6.3, label: 'Done' },
+  ]}
+/>
+
+<Aside type="tip">
+To use Do Not Disturb only during focus sessions, you do not need Auto DND. Turn on **Turn on do not disturb** in your [focus group](../../focus/focus-mode/#make-a-focus-group).
 </Aside>
 
-Example: For 11:00 PM to 2:00 AM, add these ranges:
+## Change a group
 
-- 11:00 PM to 12:00 AM
-- 12:00 AM to 2:00 AM
+Tap the group to change it.

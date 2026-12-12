@@ -1,0 +1,90 @@
+---
+title: Ask a friend
+description: Let a friend decide when you can open a blocked app. Your friend sends you 4 words that unlock it.
+sidebar:
+  order: 2
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Where from '../../../components/Where.astro';
+
+With **Ask a friend**, you cannot get into a blocked app alone. Your friend makes an **unlock phrase** of 4 words. The phrase also tells Curbox how much time you get.
+
+This is a strong task, because you must explain to a person why you need the app.
+
+<Where path="Configure Warning Screen > Make me do a task first > Ask a friend" />
+
+## Set up
+
+You do this one time for each group.
+
+<Steps>
+
+1. Open the group. Then tap **Configure Warning Screen**.
+
+2. Select **Make me do a task first**. Then select **Ask a friend**.
+
+3. Tap **Send link to friend**. Send the link in a chat app.
+
+4. Your friend opens the link. They pick a secret that only they know. Then the page gives them a **setup code**.
+
+5. Your friend sends you the setup code.
+
+6. Copy all of the setup code. Paste it in **Setup code**.
+
+7. Tap **Save**.
+
+</Steps>
+
+<Aside type="note">
+Your friend uses the page at [curbox.app/friend-unlock](https://curbox.app/friend-unlock/). They do not need Curbox. Your phone checks each phrase without the internet.
+</Aside>
+
+## Get into a blocked app
+
+<Steps>
+
+1. Open the blocked app. The warning screen shows.
+
+2. Tap **Ask my friend**. Curbox makes a message with a link. Send it to your friend.
+
+3. Your friend opens the link. They choose how much time you get. The page shows 4 words.
+
+4. Your friend sends you the 4 words.
+
+5. Type the 4 words in **Unlock phrase**. Then tap **Check phrase**.
+
+</Steps>
+
+Curbox shows **Your friend gave you** and the time. The time ends sooner if you leave the app.
+
+## Turn off a block
+
+To turn off a group that uses this task, you also need your friend. Your friend must pick **Turn the block off** on the page. A phrase that gives you time cannot turn off the block.
+
+## The phrase does not work
+
+| Message | What to do |
+| --- | --- |
+| **This phrase is not right. Check the words.** | Check the spelling of each word. |
+| **This phrase is too old. Ask for a new one.** | Ask your friend for a new phrase. |
+| **You already used this phrase. Ask for a new one.** | Each phrase works one time only. Ask for a new phrase. |
+| **This phrase is for turning the block off. Ask for one that gives you time.** | Ask your friend for a phrase that gives time. |
+
+## You cannot reach your friend
+
+<Steps>
+
+1. Turn off the block. The warning screen shows.
+
+2. Tap **I lost my unlock key**. Then tap **Start waiting**.
+
+3. Wait 5 minutes. Then tap **Proceed** to turn off the block without your friend.
+
+</Steps>
+
+<Aside type="tip" title="Make the 5 minute wait harder to get around">
+Turn on [Tamper protection](../../reducers/tamper-protection/) and select a wait, such as **1 day**. Then the block does not turn off after the 5 minutes. It stays on until the wait ends.
+</Aside>
+
+To use a different friend, set up the task again with the new friend.
