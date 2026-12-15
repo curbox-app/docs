@@ -1,0 +1,145 @@
+---
+title: Quick start
+description: All that you need to start with Curbox, on one page. It takes about 3 minutes to read.
+sidebar:
+  order: 0
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import Screen from '../../../components/Screen.astro';
+import Where from '../../../components/Where.astro';
+
+This page gives you the basics. Each section has a link to a full guide with more pictures.
+
+## 1. Install Curbox
+
+Curbox is free. You need Android 8 or newer.
+
+| Where | Use it if |
+| --- | --- |
+| [Google Play](https://play.google.com/store/apps/details?id=neth.iecal.curbox) | You want the easiest install and automatic updates. |
+| [F-Droid](https://f-droid.org/packages/neth.iecal.curbox) | You use F-Droid for open source apps. |
+| [GitHub](https://github.com/curbox-app/curbox-android/releases/latest) | You want the newest version first. |
+
+The Google Play version does not have **UI Hider** or **Commitment Lock**. Do not install two versions at the same time. Each version keeps its own rules.
+
+Full guide: [Install Curbox](../install/).
+
+## 2. Give the 3 permissions
+
+Open Curbox. Tap **I agree**. Then tap **Reduce the load on my willpower.** Give the 3 permissions in order, from top to bottom:
+
+- **Display over other apps**: to show the warning screen on top of a blocked app.
+- **Send Notifications**: to stay on in the background.
+- **App Blocker (Accessibility)**: to see which app is open. Android shows a strong warning here. This is normal for every app blocker.
+
+<Aside type="caution" title="Restore your backup now">
+Do you have a backup from an old phone? Tap **Have a backup? You can only restore it now.** You cannot restore it after setup.
+</Aside>
+
+When all 3 permissions have a check mark, tap **Curb me!**.
+
+If Android shows **Restricted setting**, open the Android **Settings** app. Open **Apps > Curbox**. Tap the 3 dots at the top right. Then tap **Allow restricted settings** and try again.
+
+Full guide: [Set up Curbox](../setup/).
+
+## 3. Learn the 4 tabs
+
+<Screen
+  name="usage-main"
+  alt="The Usage tab in Curbox. The 4 tabs are at the bottom of the screen: Usage, Focus, Reducers and Info."
+  marks={[
+    { x: 2.5, y: 90.4, w: 19, h: 6.8, label: 'Usage', note: 'Your screen time.' },
+    { x: 27.5, y: 90.4, w: 19, h: 6.8, label: 'Focus', note: 'Block distractions while you work or study.' },
+    { x: 52.5, y: 90.4, w: 19, h: 6.8, label: 'Reducers', note: 'All the tools that block apps and content.' },
+    { x: 77.5, y: 90.4, w: 19, h: 6.8, label: 'Info', note: 'Settings and help.' },
+  ]}
+/>
+
+Many screens have a **?** button at the top right. Tap it to read a short help note.
+
+## 4. Make your first block
+
+In Curbox, a block is called a **group**. A group is a list of apps and websites, with 3 rules:
+
+- **Active hours**: when the group is on. The default is all day.
+- **Usage limit**: how much time you get during the active hours.
+- **Warning screen**: what you must do to get into a blocked app.
+
+These steps give you 30 minutes of Instagram each day.
+
+<Where path="Reducers > Apps and Websites" />
+
+<Steps>
+
+1. Tap **Reducers**. Then tap **Apps and Websites**.
+
+2. Tap **Make my own**. If you already have a group, tap **+**.
+
+3. Tap **Name** and type a name.
+
+4. Tap **Select Apps**. Tap the box next to Instagram. Then tap **Save**.
+
+5. Tap **Usage Limit during active hours**.
+
+6. Tap **30 min**. Then tap **Done**.
+
+7. Tap **Done** at the bottom of the screen.
+
+</Steps>
+
+After 30 minutes in Instagram, Curbox blocks it until the next day.
+
+<Aside type="tip" title="Start small">
+Start with one app and an easy limit. Make the rule stricter after one week.
+</Aside>
+
+Full guide: [Make your first block](../first-block/).
+
+## 5. Choose how hard it is to get back in
+
+When you open a blocked app, Curbox shows the **warning screen**. You wait and breathe. Then you tap **Cancel** or **Proceed**.
+
+To change it, open a group and tap **Configure Warning Screen**. Then select one option:
+
+- **Make me do a task first**: for example, scan a QR code or solve math problems. This is the best option for most people.
+- **Let me in without a task**: tap **Proceed** to get in.
+- **Never let me in**: the app stays blocked.
+
+Full guide: [The warning screen](../../unlock-challenges/overview/).
+
+## 6. Find the right tool
+
+| I want to | Read |
+| --- | --- |
+| Block reels and shorts, but keep the app | [Block reels and shorts](../../reducers/short-form-video/) |
+| Block a website | [Block websites](../../reducers/keyword-blocker/) |
+| Block distractions only while I work | [Focus mode](../../focus/focus-mode/) |
+| Get a reminder, but no block | [Nudges](../../reducers/nudges/) |
+| See all the tools | [All blocking tools](../../reducers/overview/) |
+
+## 7. Keep your blocks on
+
+Some phones stop apps in the background to save battery. Then your blocks stop too. Do these steps on the first day.
+
+<Steps>
+
+1. Tap **Reducers**. Scroll down and tap **Advanced**. Then tap **Keep Curbox running**.
+
+2. Turn on **Protection**.
+
+3. Tap the button next to each warning sign.
+
+</Steps>
+
+After one week, turn on [Tamper protection](../../reducers/tamper-protection/). It makes a block hard to turn off in a weak moment. Do not turn it on before your limits feel right.
+
+## Fix a problem
+
+| Problem | Fix |
+| --- | --- |
+| A block does not work | Make sure that **Curbox App Blocker** is on in Android **Settings > Accessibility**. Then do the steps in [Keep your blocks on](#7-keep-your-blocks-on). |
+| A website is not blocked | Type `*.youtube.com` to block `youtube.com` and `m.youtube.com`. |
+| I lost my QR code or NFC tag | Turn off the block. Tap **I lost my unlock key**. Then wait 5 minutes. |
+
+For more fixes, read [Problems and fixes](../../help/troubleshooting/). You can also ask on [Discord](https://discord.com/invite/Vs9mwUtuCN).

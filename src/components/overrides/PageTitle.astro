@@ -1,8 +1,11 @@
 ---
 /**
  * The page title, with the page's one sentence summary below it.
+ * Below them, links to ask an AI about the page.
  * The home page (template: splash) draws its own title, so this shows nothing there.
  */
+import AskAI from '../AskAI.astro';
+
 const { title, description, template } = Astro.locals.starlightRoute.entry.data;
 ---
 
@@ -11,6 +14,7 @@ const { title, description, template } = Astro.locals.starlightRoute.entry.data;
     <>
       <h1 id="_top" class="page-title">{title}</h1>
       {description && <p class="page-lede">{description}</p>}
+      <AskAI />
     </>
   )
 }

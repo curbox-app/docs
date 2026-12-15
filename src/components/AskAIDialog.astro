@@ -1,0 +1,463 @@
+---
+/**
+ * The "Ask AI" button in the header, and the dialog that it opens.
+ *
+ * The reader types a question, or taps an example. Then ChatGPT or Claude
+ * opens in a new tab, with the question and links to these docs.
+ * The prompt is in src/utils/ask-ai.ts.
+ *
+ * The dialog has the class "ph-no-capture", so analytics does not record
+ * the question. The AI sites open with window.open(), not a link, so the
+ * question is not in a link that analytics can read on click.
+ */
+import { base } from '../utils/base-url';
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const docsUrl = new URL(base, Astro.site).href;
+
+// Short label on the chip, and the full question that it puts in the box.
+const examples = [
+  { label: 'Block apps at night', question: 'How do I block social media apps every night, from 10 PM to 7 AM?' },
+  { label: 'A daily time limit', question: 'How do I give myself only 30 minutes of YouTube each day?' },
+  { label: 'Weekdays only', question: 'How do I block games from 9 AM to 5 PM, Monday to Friday only?' },
+  { label: 'Block reels only', question: 'How do I block Instagram Reels, but keep Instagram messages?' },
+  { label: 'Study for 2 hours', question: 'How do I block all apps except my study apps for 2 hours?' },
+  { label: 'Make blocks hard to undo', question: 'How do I stop myself from turning off my blocks in a weak moment?' },
+];
+
+const sparkPath =
+  'M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5Zm7 12c.25 2 1.25 3 3.25 3.25-2 .25-3 1.25-3.25 3.25-.25-2-1.25-3-3.25-3.25 2-.25 3-1.25 3.25-3.25Z';
+---
+
+<ask-ai-dialog data-page-url={pageUrl} data-docs-url={docsUrl}>
+  <button type="button" class="ask-ai-open" aria-haspopup="dialog" data-ask-ai-open>
+    <svg class="spark" viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <linearGradient id="ask-ai-shine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style="stop-color: var(--sl-color-accent-high)"></stop>
+          <stop offset="0.45" style="stop-color: var(--cb-mint)"></stop>
+          <stop offset="1" style="stop-color: var(--cb-mint)"></stop>
+        </linearGradient>
+      </defs>
+      <path d={sparkPath} fill="url(#ask-ai-shine)"></path>
+    </svg>
+    <span class="ask-ai-open__text">Ask AI</span>
+  </button>
+
+  <dialog class="ask-ai-dialog ph-no-capture" aria-labelledby="ask-ai-title">
+    <form class="ask-ai-frame" method="dialog" data-ask-ai-form>
+      <div class="ask-ai-head">
+        <svg class="spark spark--lg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d={sparkPath} fill="url(#ask-ai-shine)"></path>
+        </svg>
+        <h2 id="ask-ai-title">Ask AI about Curbox</h2>
+        <button type="button" class="ask-ai-close" aria-label="Close" data-ask-ai-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="ask-ai-lede">
+        Type what you want Curbox to do. ChatGPT or Claude opens in a new tab with your question and
+        the Curbox docs. Then it gives you the steps.
+      </p>
+
+      <label class="ask-ai-label" for="ask-ai-question">Your question</label>
+      <textarea
+        id="ask-ai-question"
+        rows="3"
+        maxlength="1000"
+        placeholder="For example: How do I block Instagram on school nights, from 9 PM to 7 AM?"
+        data-ask-ai-input></textarea>
+
+      <p class="ask-ai-label" id="ask-ai-examples">Or tap an example</p>
+      <div class="ask-ai-chips" role="group" aria-labelledby="ask-ai-examples">
+        {
+          examples.map((e) => (
+            <button type="button" class="ask-ai-chip" data-question={e.question}>
+              {e.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="ask-ai-actions">
+        <button type="submit" class="ask-ai-go ask-ai-go--main" data-ai="ChatGPT" disabled>
+          Ask ChatGPT
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <button type="button" class="ask-ai-go" data-ai="Claude" disabled>
+          Ask Claude
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+      </div>
+
+      <p class="ask-ai-note">
+        AI can make mistakes. Check each step in the app. This site does not keep your question.
+      </p>
+    </form>
+  </dialog>
+</ask-ai-dialog>
+
+<script>
+  import { aiTargets, buildPrompt } from '../utils/ask-ai';
+
+  class AskAiDialog extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog')!;
+      const form = this.querySelector<HTMLFormElement>('[data-ask-ai-form]')!;
+      const input = this.querySelector<HTMLTextAreaElement>('[data-ask-ai-input]')!;
+      const goButtons = [...this.querySelectorAll<HTMLButtonElement>('[data-ai]')];
+      const { pageUrl = '', docsUrl = '' } = this.dataset;
+
+      const sync = () => {
+        const empty = input.value.trim() === '';
+        goButtons.forEach((b) => (b.disabled = empty));
+      };
+
+      const open = () => {
+        dialog.showModal();
+        input.focus();
+      };
+
+      const ask = (name: string) => {
+        const question = input.value.trim();
+        const target = aiTargets.find((t) => t.name === name);
+        if (!question || !target) return;
+        const prompt = buildPrompt({ docsUrl, pageUrl, question });
+        window.open(target.url(prompt), '_blank', 'noopener,noreferrer');
+        dialog.close();
+      };
+
+      this.querySelector('[data-ask-ai-open]')!.addEventListener('click', open);
+      this.querySelector('[data-ask-ai-close]')!.addEventListener('click', () => dialog.close());
+
+      // A click on the dark area outside the box closes the dialog.
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+
+      input.addEventListener('input', sync);
+
+      // Ctrl + Enter or Cmd + Enter asks ChatGPT.
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+          e.preventDefault();
+          ask('ChatGPT');
+        }
+      });
+
+      this.querySelectorAll<HTMLButtonElement>('.ask-ai-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          input.value = chip.dataset.question ?? '';
+          sync();
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        ask('ChatGPT');
+      });
+
+      goButtons
+        .filter((b) => b.type !== 'submit')
+        .forEach((b) => b.addEventListener('click', () => ask(b.dataset.ai ?? '')));
+    }
+  }
+
+  customElements.define('ask-ai-dialog', AskAiDialog);
+</script>
+
+<style>
+  ask-ai-dialog {
+    display: contents;
+  }
+
+  /* ── The button in the header ── */
+
+  .ask-ai-open {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.5rem;
+    padding-inline: 0.75rem 0.95rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(var(--cb-surface), var(--cb-surface)) padding-box,
+      linear-gradient(120deg, var(--cb-line-strong), var(--cb-mint), var(--cb-line-strong)) border-box;
+    background-size: 100% 100%, 220% 100%;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    animation: ask-ai-border 5s ease-in-out infinite;
+  }
+
+  .ask-ai-open:hover {
+    background:
+      linear-gradient(var(--cb-surface-2), var(--cb-surface-2)) padding-box,
+      linear-gradient(120deg, var(--cb-mint), var(--cb-mint)) border-box;
+  }
+
+  .spark {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    animation: ask-ai-twinkle 3.2s ease-in-out infinite;
+  }
+
+  .spark--lg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  @keyframes ask-ai-border {
+    0%,
+    100% {
+      background-position: 0 0, 0% 0;
+    }
+    50% {
+      background-position: 0 0, 100% 0;
+    }
+  }
+
+  @keyframes ask-ai-twinkle {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+      filter: drop-shadow(0 0 0 transparent);
+    }
+    50% {
+      transform: scale(1.12) rotate(8deg);
+      filter: drop-shadow(0 0 4px color-mix(in srgb, var(--cb-mint) 70%, transparent));
+    }
+  }
+
+  /* On very small phones, show only the star. */
+  @media (max-width: 23rem) {
+    .ask-ai-open {
+      padding-inline: 0.65rem;
+    }
+    .ask-ai-open__text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  /* ── The dialog ── */
+
+  .ask-ai-dialog {
+    width: min(36rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: 4.5rem auto auto;
+    padding: 0;
+    border: 1px solid var(--cb-line-strong);
+    border-radius: 1.25rem;
+    background: var(--cb-surface);
+    color: var(--sl-color-gray-2);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  }
+
+  @media (min-width: 50rem) {
+    .ask-ai-dialog {
+      margin-top: 12vh;
+    }
+  }
+
+  .ask-ai-dialog::backdrop {
+    background-color: var(--sl-color-backdrop-overlay);
+    -webkit-backdrop-filter: blur(0.25rem);
+    backdrop-filter: blur(0.25rem);
+  }
+
+  .ask-ai-frame {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+
+  @media (min-width: 30rem) {
+    .ask-ai-frame {
+      padding: 1.6rem;
+    }
+  }
+
+  .ask-ai-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ask-ai-head h2 {
+    margin: 0;
+    font-family: var(--cb-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--sl-color-white);
+  }
+
+  .ask-ai-close {
+    display: inline-flex;
+    margin-inline-start: auto;
+    padding: 0.4rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    cursor: pointer;
+  }
+
+  .ask-ai-close:hover {
+    background: var(--cb-surface-2);
+    color: var(--sl-color-white);
+  }
+
+  .ask-ai-close svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .ask-ai-lede {
+    margin: 0 0 0.35rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.55;
+    color: var(--sl-color-gray-3);
+  }
+
+  .ask-ai-label {
+    margin: 0.25rem 0 -0.25rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 5.5rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--cb-line-strong);
+    border-radius: 0.85rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-white);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  textarea::placeholder {
+    color: var(--sl-color-gray-3);
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--cb-mint);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cb-mint) 25%, transparent);
+  }
+
+  .ask-ai-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .ask-ai-chip {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--cb-line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sl-color-gray-2);
+    font: inherit;
+    font-size: var(--sl-text-xs);
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .ask-ai-chip:hover {
+    border-color: var(--cb-mint);
+    color: var(--cb-mint);
+  }
+
+  .ask-ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .ask-ai-go {
+    display: inline-flex;
+    flex: 1 1 10rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.75rem 1.2rem;
+    border: 1px solid var(--cb-line-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sl-color-white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .ask-ai-go:hover:not(:disabled) {
+    border-color: var(--sl-color-white);
+  }
+
+  .ask-ai-go--main {
+    border-color: var(--cb-mint);
+    background: var(--cb-mint);
+    color: var(--sl-color-text-invert);
+  }
+
+  .ask-ai-go--main:hover:not(:disabled) {
+    border-color: var(--sl-color-white);
+    background: var(--sl-color-white);
+    color: var(--sl-color-bg);
+  }
+
+  .ask-ai-go:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .ask-ai-go svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .ask-ai-note {
+    margin: 0.15rem 0 0;
+    font-size: var(--sl-text-xs);
+    line-height: 1.5;
+    color: var(--sl-color-gray-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ask-ai-open,
+    .spark {
+      animation: none;
+    }
+  }
+</style>

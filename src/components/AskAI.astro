@@ -1,0 +1,95 @@
+---
+/**
+ * "Ask AI about this page": links that open ChatGPT or Claude in a new tab,
+ * with a prompt that points the AI at the current page.
+ *
+ * The links are made at build time, so this needs no JavaScript.
+ * The prompt is in src/utils/ask-ai.ts.
+ */
+import { base } from '../utils/base-url';
+import { aiTargets, buildPrompt } from '../utils/ask-ai';
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const docsUrl = new URL(base, Astro.site).href;
+const prompt = buildPrompt({ docsUrl, pageUrl });
+
+const targets = aiTargets.map((t) => ({ name: t.name, href: t.url(prompt) }));
+---
+
+<div class="ask-ai not-content">
+  <span class="ask-ai__label">
+    <svg class="ask-ai__spark" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5Zm7 12c.25 2 1.25 3 3.25 3.25-2 .25-3 1.25-3.25 3.25-.25-2-1.25-3-3.25-3.25 2-.25 3-1.25 3.25-3.25Z"
+      ></path>
+    </svg>
+    Ask AI about this page
+  </span>
+  {
+    targets.map((t) => (
+      <a
+        class="ask-ai__link"
+        href={t.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ask ${t.name} about this page (opens in a new tab)`}
+      >
+        {t.name}
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .ask-ai {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.6rem;
+    margin-top: 1.1rem;
+    font-size: var(--sl-text-sm);
+  }
+
+  .ask-ai__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-inline-end: 0.15rem;
+    color: var(--sl-color-gray-3);
+  }
+
+  .ask-ai__spark {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: var(--cb-mint);
+  }
+
+  .ask-ai__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--cb-line-strong);
+    border-radius: 999px;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .ask-ai__link:hover,
+  .ask-ai__link:focus-visible {
+    border-color: var(--cb-mint);
+    color: var(--cb-mint);
+  }
+
+  .ask-ai__link svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+/** The Starlight search box, with the "Ask AI" button next to it. */
+import Default from '@astrojs/starlight/components/Search.astro';
+import AskAIDialog from '../AskAIDialog.astro';
+---
+
+<div class="search-row">
+  <Default {...Astro.props} />
+  <AskAIDialog />
+</div>
+
+<style>
+  .search-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  @media (min-width: 50rem) {
+    .search-row {
+      width: 100%;
+    }
+  }
+</style>

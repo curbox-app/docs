@@ -62,6 +62,7 @@ export const sidebar = [
   {
     label: 'Start here',
     items: [
+      { label: 'Quick start', slug: 'getting-started/quick-start' },
       { label: 'What is Curbox', slug: 'getting-started/what-is-curbox' },
       { label: 'Install Curbox', slug: 'getting-started/install' },
       { label: 'Set up Curbox', slug: 'getting-started/setup' },
@@ -220,6 +221,7 @@ posthog.init('phc_CoWQ2X7F68VxjSBEPr888kvU23pydNvcaMt7aLFz5uub', {
       customCss: ['./src/styles/custom.css'],
       components: {
         PageTitle: './src/components/overrides/PageTitle.astro',
+        Search: './src/components/overrides/Search.astro',
         SiteTitle: './src/components/overrides/SiteTitle.astro',
       },
       sidebar,
